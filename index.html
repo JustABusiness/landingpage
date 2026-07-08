@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    @keyframes floaty { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+    @keyframes floaty2 { 0%,100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-14px) rotate(4deg); } }
+    @keyframes chatWiggle { 0%, 88%, 100% { transform: rotate(0deg); } 90% { transform: rotate(-14deg); } 92% { transform: rotate(12deg); } 94% { transform: rotate(-8deg); } 96% { transform: rotate(6deg); } 98% { transform: rotate(0deg); } }
+  </style>
+</helmet>
+
+<div style="min-height:100vh; width:100%; background:linear-gradient(160deg,#FFFBF2 0%,#FFF6E8 30%,#F2FAF6 68%,#EAF7F1 100%); color:#17202B; font-family:'Inter',system-ui,sans-serif; overflow:hidden; position:relative;">
+
+  <!-- decorative blobs -->
+  <div style="position:absolute; top:-120px; right:-140px; width:420px; height:420px; border-radius:50%; background:radial-gradient(circle,rgba(245,166,35,0.22),transparent 70%); filter:blur(10px); pointer-events:none;"></div>
+  <div style="position:absolute; top:520px; left:-160px; width:380px; height:380px; border-radius:50%; background:radial-gradient(circle,rgba(15,169,139,0.16),transparent 70%); filter:blur(10px); pointer-events:none;"></div>
+
+  <!-- ================= HEADER ================= -->
+  <header style="position:relative; z-index:5; display:flex; align-items:center; justify-content:space-between; max-width:1240px; margin:0 auto; padding:22px 32px;">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <div style="width:40px; height:40px; border-radius:13px; background:conic-gradient(from 200deg,#E0472C,#EE8A3C,#EAB23C,#3EA45A,#2BA199,#2E6FD6,#E0472C); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(23,32,43,0.18);">
+        <div style="width:29px; height:29px; border-radius:9px; background:#17202B; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:16px; color:#fff; font-family:'Plus Jakarta Sans',sans-serif;">V</div>
+      </div>
+      <span style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:20px; letter-spacing:-0.3px; color:#C2650A;">V-AELTIS</span>
+    </div>
+
+    <nav style="display:flex; align-items:center; gap:8px;">
+      <a href="#features" style="text-decoration:none; color:#17202B; font-size:14.5px; font-weight:600; padding:10px 18px; border-radius:999px; background:#fff; border:1px solid rgba(23,32,43,0.08);" style-hover="background:#FFF6E8; border-color:rgba(245,166,35,0.35);">Tính năng</a>
+      <a href="#pricing" style="text-decoration:none; color:#17202B; font-size:14.5px; font-weight:600; padding:10px 18px; border-radius:999px; background:#fff; border:1px solid rgba(23,32,43,0.08);" style-hover="background:#FFF6E8; border-color:rgba(245,166,35,0.35);">Bảng giá</a>
+      <a href="#faq" style="text-decoration:none; color:#17202B; font-size:14.5px; font-weight:600; padding:10px 18px; border-radius:999px; background:#fff; border:1px solid rgba(23,32,43,0.08);" style-hover="background:#FFF6E8; border-color:rgba(245,166,35,0.35);">Hỏi đáp</a>
+      <a href="#contact" style="text-decoration:none; color:#17202B; font-size:14.5px; font-weight:600; padding:10px 18px; border-radius:999px; background:#fff; border:1px solid rgba(23,32,43,0.08);" style-hover="background:#FFF6E8; border-color:rgba(245,166,35,0.35);">Liên hệ</a>
+    </nav>
+
+    <div style="display:flex; align-items:center; gap:10px;">
+      <div style="display:flex; background:#fff; border:1px solid rgba(23,32,43,0.08); border-radius:999px; padding:3px;">
+        <button onClick="{{ setLangEn }}" style="border:none; cursor:pointer; font-family:inherit; font-size:12.5px; font-weight:700; padding:7px 13px; border-radius:999px; background:{{ langEnBg }}; color:{{ langEnColor }};">EN</button>
+        <button onClick="{{ setLangVi }}" style="border:none; cursor:pointer; font-family:inherit; font-size:12.5px; font-weight:700; padding:7px 13px; border-radius:999px; background:{{ langViBg }}; color:{{ langViColor }};">VI</button>
+      </div>
+      <button style="width:40px; height:40px; border-radius:999px; border:1px solid rgba(23,32,43,0.08); background:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:16px;">☀️</button>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section style="position:relative; z-index:5; max-width:1240px; margin:0 auto; padding:36px 32px 10px; display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center;">
+    <div>
+      <div style="display:inline-flex; align-items:center; gap:8px; background:#fff; border:1px solid rgba(15,169,139,0.25); color:#0C7F68; font-size:13px; font-weight:700; padding:7px 14px; border-radius:999px; margin-bottom:20px;">
+        <span>✦</span> AI Examiner &middot; Được xây cho người Việt
+      </div>
+      <h1 style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:52px; line-height:1.08; letter-spacing:-1.4px; margin:0 0 20px; color:#17202B;">
+        Chinh phục IELTS<br/>
+        <span style="background:linear-gradient(90deg,#F5A623,#0FA98B); -webkit-background-clip:text; background-clip:text; color:transparent;">cùng AI huấn luyện riêng</span>
+      </h1>
+      <p style="font-size:17.5px; line-height:1.6; color:#5B6472; max-width:480px; margin:0 0 30px;">
+        Thi thử thực tế, chấm band điểm tức thì và sửa lỗi chi tiết — thiết kế riêng cho người học Việt Nam.
+      </p>
+      <div style="display:flex; align-items:center; gap:14px; margin-bottom:36px;">
+        <a href="./V-AELTIS-Dashboard.html" style="text-decoration:none; border:none; cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:15.5px; color:#fff; background:linear-gradient(135deg,#F5A623,#C2650A); padding:15px 26px; border-radius:14px; display:flex; align-items:center; gap:8px; box-shadow:0 10px 24px rgba(194,101,10,0.28);">Bắt đầu thi thử <span>→</span></a>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(3,auto); gap:34px; background:#fff; border:1px solid rgba(23,32,43,0.07); border-radius:20px; padding:22px 26px; width:fit-content; box-shadow:0 8px 30px rgba(23,32,43,0.05);">
+        <sc-for list="{{ heroStats }}" as="s" hint-placeholder-count="3">
+          <div>
+            <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:24px; color:{{ s.color }}; letter-spacing:-0.5px;">{{ s.value }}</div>
+            <div style="font-size:12.5px; color:#8A99AD; font-weight:500; margin-top:2px;">{{ s.label }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- hero mockup panel -->
+    <div style="position:relative;">
+      <span style="position:absolute; top:-18px; left:6px; font-size:20px; opacity:0.6; animation:floaty 4s ease-in-out infinite;">✦</span>
+      <span style="position:absolute; bottom:40px; left:-24px; font-size:15px; opacity:0.5; animation:floaty 5s ease-in-out infinite 0.5s;">⋆</span>
+      <span style="position:absolute; top:60px; right:-18px; font-size:17px; opacity:0.5; animation:floaty 4.5s ease-in-out infinite 0.2s;">✧</span>
+
+      <div style="position:relative; border-radius:28px; background:linear-gradient(150deg,#F5A623 0%,#E97A2E 42%,#0FA98B 100%); padding:30px; min-height:460px; box-shadow:0 30px 60px -20px rgba(194,101,10,0.35); overflow:hidden;">
+        <div style="position:absolute; inset:0; background:radial-gradient(circle at 25% 15%, rgba(255,255,255,0.18), transparent 55%);"></div>
+        <div style="position:relative; display:flex; align-items:center; gap:8px;">
+          <div style="width:26px; height:26px; border-radius:8px; background:rgba(255,255,255,0.22); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; color:#fff; font-family:'Plus Jakarta Sans',sans-serif;">V</div>
+          <span style="color:#fff; font-weight:700; font-size:13px; font-family:'Plus Jakarta Sans',sans-serif; letter-spacing:0.3px;">V-AELTIS AI</span>
+        </div>
+        <div style="position:relative; display:flex; align-items:center; gap:16px; margin-top:26px;">
+          <div>
+            <div style="color:#fff; font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:26px; line-height:1.2; letter-spacing:-0.5px;">
+              Luyện Speaking &<br/>Writing cùng AI
+            </div>
+            <div style="color:rgba(255,255,255,0.85); font-size:13.5px; margin-top:8px; max-width:210px;">Phản hồi chi tiết, chấm điểm theo tiêu chí IELTS thật</div>
+          </div>
+          <div style="width:200px; height:200px; flex:0 0 auto; border-radius:20px; overflow:hidden; background:rgba(255,255,255,0.14); box-shadow:0 10px 22px rgba(0,0,0,0.18);">
+            <img src="./user-ielts.jpg" alt="User IELTS" style="width:100%; height:100%; object-fit:cover; transform:scaleX(-1);" />
+          </div>
+        </div>
+
+        <!-- floating chips -->
+        <div style="position:relative; margin-top:38px; display:flex; flex-direction:column; gap:14px;">
+          <div style="background:rgba(255,255,255,0.92); backdrop-filter:blur(6px); border-radius:16px; padding:14px 16px; display:flex; align-items:center; gap:12px; box-shadow:0 10px 24px rgba(0,0,0,0.12); max-width:280px; animation:floaty2 6s ease-in-out infinite;">
+            <div style="width:38px; height:38px; border-radius:11px; background:#FDECD3; display:flex; align-items:center; justify-content:center; font-size:18px;">🎙️</div>
+            <div>
+              <div style="font-size:13.5px; font-weight:700; color:#17202B;">Speaking Band 7.0</div>
+              <div style="font-size:11.5px; color:#8A99AD;">Chấm bởi AI Examiner</div>
+            </div>
+          </div>
+          <div style="background:rgba(255,255,255,0.92); backdrop-filter:blur(6px); border-radius:16px; padding:14px 16px; display:flex; align-items:center; gap:12px; box-shadow:0 10px 24px rgba(0,0,0,0.12); max-width:260px; margin-left:38px; animation:floaty2 5s ease-in-out infinite 0.4s;">
+            <div style="width:38px; height:38px; border-radius:11px; background:#DCF3EC; display:flex; align-items:center; justify-content:center; font-size:18px;">📈</div>
+            <div>
+              <div style="font-size:13.5px; font-weight:700; color:#17202B;">Tiến độ +1.2 band</div>
+              <div style="font-size:11.5px; color:#8A99AD;">Trong 3 tháng</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section id="features" style="position:relative; z-index:5; max-width:1240px; margin:0 auto; padding:100px 32px 20px;">
+    <div style="text-align:center; max-width:620px; margin:0 auto 50px;">
+      <h2 style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:36px; letter-spacing:-0.8px; margin:0 0 12px; color:#17202B;">Đầy đủ công cụ để đạt band mục tiêu</h2>
+      <p style="font-size:16px; color:#5B6472; margin:0;">Mọi thứ bạn cần để luyện thi IELTS hiệu quả, ở một nơi duy nhất.</p>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:20px;">
+      <sc-for list="{{ features }}" as="f" hint-placeholder-count="6">
+        <div style="background:#fff; border:1px solid rgba(23,32,43,0.07); border-radius:20px; padding:26px; box-shadow:0 6px 20px rgba(23,32,43,0.04);">
+          <div style="width:46px; height:46px; border-radius:13px; background:{{ f.bg }}; display:flex; align-items:center; justify-content:center; font-size:21px; margin-bottom:16px;">{{ f.icon }}</div>
+          <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:16.5px; color:#17202B; margin-bottom:6px;">{{ f.title }}</div>
+          <div style="font-size:14px; color:#5B6472; line-height:1.55;">{{ f.desc }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIALS ================= -->
+  <section style="position:relative; z-index:5; max-width:1240px; margin:0 auto; padding:90px 32px 20px;">
+    <div style="text-align:center; max-width:600px; margin:0 auto 50px;">
+      <h2 style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:36px; letter-spacing:-0.8px; margin:0 0 12px; color:#17202B;">Học viên nói gì</h2>
+      <p style="font-size:16px; color:#5B6472; margin:0;">Những người đã đạt mục tiêu cùng V-AELTIS</p>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:20px;">
+      <sc-for list="{{ testimonials }}" as="t" hint-placeholder-count="6">
+        <div style="background:#fff; border:1px solid rgba(23,32,43,0.07); border-radius:20px; padding:24px;">
+          <div style="color:#F5A623; font-size:14px; letter-spacing:2px; margin-bottom:12px;">★★★★★</div>
+          <div style="font-size:14.5px; color:#17202B; line-height:1.6; margin-bottom:18px;">&ldquo;{{ t.quote }}&rdquo;</div>
+          <div style="display:flex; align-items:center; gap:10px; border-top:1px solid rgba(23,32,43,0.06); padding-top:14px;">
+            <div style="width:36px; height:36px; border-radius:50%; background:{{ t.avatarBg }}; color:{{ t.avatarColor }}; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; font-family:'Plus Jakarta Sans',sans-serif;">{{ t.initials }}</div>
+            <div>
+              <div style="font-size:13.5px; font-weight:700; color:#17202B;">{{ t.name }}</div>
+              <div style="font-size:12px; color:#8A99AD;">{{ t.meta }}</div>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ================= PRICING ================= -->
+  <section id="pricing" style="position:relative; z-index:5; max-width:1120px; margin:0 auto; padding:90px 32px 20px;">
+    <div style="text-align:center; max-width:600px; margin:0 auto 50px;">
+      <h2 style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:36px; letter-spacing:-0.8px; margin:0 0 12px; color:#17202B;">Bảng giá đơn giản, minh bạch</h2>
+      <p style="font-size:16px; color:#5B6472; margin:0;">Chọn gói phù hợp với mục tiêu luyện thi của bạn</p>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:20px; align-items:start;">
+      <sc-for list="{{ plans }}" as="p" hint-placeholder-count="3">
+        <div style="background:#fff; border:{{ p.border }}; border-radius:22px; padding:28px; position:relative;">
+          <sc-if value="{{ p.popular }}" hint-placeholder-val="{{ false }}">
+            <span style="position:absolute; top:26px; right:26px; background:#DCF3EC; color:#0C7F68; font-size:11.5px; font-weight:700; padding:4px 10px; border-radius:999px;">Phổ biến</span>
+          </sc-if>
+          <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:19px; color:#17202B;">{{ p.name }}</div>
+          <div style="font-size:13.5px; color:#8A99AD; margin-top:4px; margin-bottom:20px;">{{ p.tagline }}</div>
+          <div style="display:flex; align-items:baseline; gap:6px;">
+            <span style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:34px; color:#17202B; letter-spacing:-0.8px;">{{ p.price }}</span>
+            <span style="font-size:14px; color:#8A99AD;">{{ p.period }}</span>
+          </div>
+          <div style="font-size:12.5px; color:#8A99AD; margin-top:2px; margin-bottom:22px;">{{ p.sub }}</div>
+          <button style="width:100%; border:none; cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:14.5px; padding:13px; border-radius:12px; background:{{ p.btnBg }}; color:{{ p.btnColor }}; margin-bottom:22px;">{{ p.cta }}</button>
+          <div style="display:flex; flex-direction:column; gap:11px;">
+            <sc-for list="{{ p.perks }}" as="perk" hint-placeholder-count="5">
+              <div style="display:flex; align-items:center; gap:9px; font-size:13.5px; color:{{ perk.color }};">
+                <span style="color:{{ perk.markColor }};">✓</span>{{ perk.text }}
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ================= MID CTA BANNER ================= -->
+  <section style="position:relative; z-index:5; max-width:1120px; margin:70px auto 0; padding:0 32px;">
+    <div style="border-radius:26px; background:linear-gradient(120deg,#FDECD3,#DCF3EC); padding:46px 40px; text-align:center;">
+      <h3 style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:28px; letter-spacing:-0.6px; color:#17202B; margin:0 0 10px;">Sẵn sàng nâng band điểm của bạn?</h3>
+      <p style="font-size:15px; color:#5B6472; margin:0 0 24px;">Tham gia cùng <strong style="color:#0C7F68;">3.200+</strong> học viên đang luyện thi mỗi ngày trên V-AELTIS.</p>
+      <a href="./V-AELTIS-Dashboard.html" style="text-decoration:none; border:none; cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:15.5px; color:#fff; background:linear-gradient(135deg,#F5A623,#C2650A); padding:15px 30px; border-radius:14px; box-shadow:0 10px 24px rgba(194,101,10,0.25); display:inline-block;">Bắt đầu học miễn phí →</a>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section id="faq" style="position:relative; z-index:5; max-width:900px; margin:0 auto; padding:90px 32px 20px;">
+    <div style="text-align:center; max-width:600px; margin:0 auto 44px;">
+      <h2 style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:36px; letter-spacing:-0.8px; margin:0 0 12px; color:#17202B;">Câu hỏi thường gặp</h2>
+      <p style="font-size:16px; color:#5B6472; margin:0;">Giải đáp nhanh về cách V-AELTIS hoạt động</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <sc-for list="{{ faqs }}" as="q" hint-placeholder-count="6">
+        <div style="background:#fff; border:1px solid rgba(23,32,43,0.07); border-radius:16px; padding:20px 24px; cursor:pointer;" onClick="{{ q.toggle }}">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:16px;">
+            <span style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:15.5px; color:#17202B;">{{ q.question }}</span>
+            <span style="font-size:20px; color:#0FA98B; flex:0 0 auto;">{{ q.mark }}</span>
+          </div>
+          <sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}">
+            <div style="font-size:14px; color:#5B6472; line-height:1.6; margin-top:12px;">{{ q.answer }}</div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer id="contact" style="position:relative; z-index:5; margin-top:100px; border-top:1px solid rgba(23,32,43,0.08); background:rgba(255,255,255,0.5);">
+    <div style="max-width:1240px; margin:0 auto; padding:50px 32px 30px; display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:30px;">
+      <div>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:19px; color:#C2650A; margin-bottom:10px;">V-AELTIS</div>
+        <div style="font-size:13.5px; color:#5B6472; line-height:1.6; max-width:230px;">Luyện thi IELTS bằng AI, được xây dựng riêng cho người học Việt Nam.</div>
+        <div style="font-size:13px; color:#5B6472; margin-top:16px;">✉️ contact@v-aeltis.com</div>
+        <div style="font-size:13px; color:#5B6472; margin-top:4px;">📍 Hà Nội, Việt Nam</div>
+      </div>
+      <div>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:14px; color:#17202B; margin-bottom:14px;">Sản phẩm</div>
+        <div style="display:flex; flex-direction:column; gap:10px; font-size:13.5px;"><a href="#" style="color:#5B6472; text-decoration:none;" style-hover="color:#C2650A;">Luyện Speaking</a><a href="#" style="color:#5B6472; text-decoration:none;" style-hover="color:#C2650A;">Chấm Writing</a><a href="#" style="color:#5B6472; text-decoration:none;" style-hover="color:#C2650A;">Bảng điểm</a></div>
+      </div>
+      <div>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:14px; color:#17202B; margin-bottom:14px;">Hỗ trợ</div>
+        <div style="display:flex; flex-direction:column; gap:10px; font-size:13.5px;"><a href="#" style="color:#5B6472; text-decoration:none;" style-hover="color:#C2650A;">Trung tâm trợ giúp</a><a href="#faq" style="color:#5B6472; text-decoration:none;" style-hover="color:#C2650A;">FAQ</a></div>
+      </div>
+      <div>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:14px; color:#17202B; margin-bottom:14px;">Pháp lý</div>
+        <div style="display:flex; flex-direction:column; gap:10px; font-size:13.5px;"><a href="#" style="color:#5B6472; text-decoration:none;" style-hover="color:#C2650A;">Điều khoản</a><a href="#" style="color:#5B6472; text-decoration:none;" style-hover="color:#C2650A;">Bảo mật</a></div>
+      </div>
+    </div>
+    <div style="text-align:center; font-size:12.5px; color:#8A99AD; padding:20px 0; border-top:1px solid rgba(23,32,43,0.06);">© 2026 V-AELTIS. All rights reserved.</div>
+  </footer>
+
+  <!-- ============ FLOATING SUPPORT CHAT ============ -->
+  <div style="position:fixed; right:22px; bottom:22px; z-index:50; display:flex; flex-direction:column; align-items:center; gap:8px; background:#fff; border-radius:16px; padding:10px 12px; box-shadow:0 10px 26px rgba(23,32,43,0.16);">
+    <div style="display:flex; align-items:center; gap:8px;">
+      <a href="#" title="Zalo" style="width:42px; height:42px; border-radius:50%; background:#0068FF; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 14px rgba(0,104,255,0.35); animation:chatWiggle 2.6s ease-in-out infinite; text-decoration:none;">
+        <span style="color:#fff; font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:12px; letter-spacing:-0.3px;">Zalo</span>
+      </a>
+      <a href="#" title="Messenger" style="width:42px; height:42px; border-radius:50%; background:linear-gradient(135deg,#00C6FF,#0068FF); display:flex; align-items:center; justify-content:center; box-shadow:0 6px 14px rgba(0,104,255,0.3); text-decoration:none;">
+        <span style="font-size:19px;">💬</span>
+      </a>
+    </div>
+    <div style="font-size:11px; font-weight:700; color:#5B6472;">Chat với V-AELTIS</div>
+  </div>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    lang: 'vi',
+    faqOpen: 0
+  };
+
+  toggleFaq(i) {
+    this.setState(s => ({ faqOpen: s.faqOpen === i ? -1 : i }));
+  }
+
+  renderVals() {
+    const lang = this.state.lang;
+
+    const features = [
+      { icon: '🎙️', bg: '#FDECD3', title: 'AI Speaking Simulator', desc: 'Giám khảo AI phản hồi tự nhiên theo câu trả lời của bạn.' },
+      { icon: '⚡', bg: '#DCF3EC', title: 'Instant Band Scores', desc: 'Chấm điểm theo tiêu chí IELTS thật, ngay khi làm xong.' },
+      { icon: '🔍', bg: '#F1E7FB', title: 'Detailed Corrections', desc: 'Giải thích rõ lỗi ngữ pháp, phát âm và từ vựng.' },
+      { icon: '💬', bg: '#DCF3EC', title: 'AI Chat Assistant', desc: 'Hỏi đáp và nhận lời khuyên học tập bất cứ lúc nào.' },
+      { icon: '📊', bg: '#FDECD3', title: 'Progress Dashboard', desc: 'Theo dõi từng kỹ năng qua biểu đồ radar theo thời gian.' },
+      { icon: '📚', bg: '#F1E7FB', title: 'Full Exam Coverage', desc: 'Tài liệu luyện tập đầy đủ cho Speaking và Writing.' },
+    ];
+
+    const testimonials = [
+      { quote: 'Speaking của tôi từ 5.5 lên 7.0 sau 3 tháng. Giám khảo AI rất chân thực.', initials: 'NK', name: 'Nguyễn Kiên', meta: 'Hà Nội · IELTS 7.0', avatarBg: '#FDECD3', avatarColor: '#C2650A' },
+      { quote: 'Dashboard trực quan — tôi theo dõi tiến độ mỗi tuần rất dễ dàng.', initials: 'HN', name: 'Hồ Như', meta: 'TP.HCM · IELTS 6.5', avatarBg: '#DCF3EC', avatarColor: '#0C7F68' },
+      { quote: 'Lộ trình học logic, từ cơ bản đến nâng cao. Đạt Band 7.0.', initials: 'TM', name: 'Trần Minh', meta: 'Đà Nẵng · IELTS 7.0', avatarBg: '#FDECD3', avatarColor: '#C2650A' },
+      { quote: 'AI Chat rất hữu ích — trả lời chi tiết bất cứ khi nào tôi hỏi.', initials: 'LP', name: 'Lê Phương', meta: 'Hải Phòng · IELTS 6.5', avatarBg: '#DCF3EC', avatarColor: '#0C7F68' },
+      { quote: 'Giá trị tốt — kết quả tương đương trung tâm, tiện lợi hơn nhiều.', initials: 'VĐ', name: 'Võ Đức', meta: 'Huế · IELTS 7.0', avatarBg: '#FDECD3', avatarColor: '#C2650A' },
+      { quote: 'Phản hồi Writing theo thời gian thực rất tuyệt. Đạt 7.5 Writing.', initials: 'LS', name: 'Lý Sơn', meta: 'TP.HCM · IELTS 7.5', avatarBg: '#DCF3EC', avatarColor: '#0C7F68' },
+    ];
+
+    const plans = [
+      { name: 'Starter', tagline: 'Khám phá nền tảng', price: 'Miễn phí', period: '', sub: 'Bắt đầu ngay hôm nay', popular: false, border: '1px solid rgba(23,32,43,0.07)', btnBg: '#FFF6E8', btnColor: '#17202B', cta: 'Bắt đầu',
+        perks: [
+          { text: '1 bài thi thử/tháng', color: '#17202B', markColor: '#0FA98B' },
+          { text: 'Chấm điểm cơ bản', color: '#17202B', markColor: '#0FA98B' },
+          { text: 'Truy cập dashboard', color: '#17202B', markColor: '#0FA98B' },
+          { text: 'AI chat hỗ trợ', color: '#B7BFC9', markColor: '#D7DDE3' },
+        ] },
+      { name: 'Pro', tagline: 'Dành cho người thi nghiêm túc', price: '$9.99', period: '/tháng', sub: 'hoặc $99/năm — tiết kiệm 17%', popular: true, border: '2px solid #0FA98B', btnBg: 'linear-gradient(135deg,#0FA98B,#0C7F68)', btnColor: '#fff', cta: 'Dùng thử Pro',
+        perks: [
+          { text: 'Thi thử không giới hạn', color: '#17202B', markColor: '#0FA98B' },
+          { text: 'Sửa lỗi chi tiết', color: '#17202B', markColor: '#0FA98B' },
+          { text: 'AI chat hỗ trợ', color: '#17202B', markColor: '#0FA98B' },
+          { text: 'Dashboard nâng cao', color: '#17202B', markColor: '#0FA98B' },
+        ] },
+      { name: 'Premium', tagline: 'Chinh phục kỳ thi toàn diện', price: '$19.99', period: '/tháng', sub: 'hoặc $199/năm — tiết kiệm 17%', popular: false, border: '1px solid rgba(23,32,43,0.07)', btnBg: '#FFF6E8', btnColor: '#17202B', cta: 'Nâng cấp Premium',
+        perks: [
+          { text: 'Toàn bộ tính năng Pro', color: '#17202B', markColor: '#0FA98B' },
+          { text: 'Coaching 1-1', color: '#17202B', markColor: '#0FA98B' },
+          { text: 'Gợi ý học tập riêng', color: '#17202B', markColor: '#0FA98B' },
+          { text: 'Hỗ trợ ưu tiên', color: '#17202B', markColor: '#0FA98B' },
+        ] },
+    ];
+
+    const faqData = [
+      { question: 'Giám khảo AI Speaking hoạt động thế nào?', answer: 'AI đặt câu hỏi theo phong cách IELTS thật, nghe câu trả lời và chấm điểm dựa trên tiêu chí band điểm chính thức.' },
+      { question: 'Phản hồi Writing có dựa trên tiêu chí IELTS thật không?', answer: 'Có. Mỗi bài viết được chấm theo 4 tiêu chí chính thức: Task Achievement, Coherence, Lexical Resource, Grammar.' },
+      { question: 'Tôi có thể làm lại bài thi bao nhiêu lần tùy thích không?', answer: 'Có, gói Pro và Premium cho phép làm lại không giới hạn số lần.' },
+      { question: 'Độ chính xác của dự đoán band điểm ra sao?', answer: 'Mô hình được huấn luyện trên hàng nghìn bài chấm thật, độ lệch trung bình dưới 0.5 band.' },
+      { question: 'Tôi nhận được gì khi nâng cấp gói trả phí?', answer: 'Thi không giới hạn, sửa lỗi chi tiết, AI chat hỗ trợ và dashboard theo dõi nâng cao.' },
+      { question: 'Dữ liệu và bản ghi âm của tôi có được bảo mật không?', answer: 'Có. Dữ liệu được mã hóa và không chia sẻ cho bên thứ ba.' },
+    ].map((f, i) => ({
+      ...f,
+      open: this.state.faqOpen === i,
+      mark: this.state.faqOpen === i ? '−' : '+',
+      toggle: () => this.toggleFaq(i),
+    }));
+
+    return {
+      lang,
+      langEnBg: lang === 'en' ? '#17202B' : 'transparent',
+      langEnColor: lang === 'en' ? '#fff' : '#8A99AD',
+      langViBg: lang === 'vi' ? '#17202B' : 'transparent',
+      langViColor: lang === 'vi' ? '#fff' : '#8A99AD',
+      setLangEn: () => this.setState({ lang: 'en' }),
+      setLangVi: () => this.setState({ lang: 'vi' }),
+
+      heroStats: [
+        { value: '3.200+', label: 'Học viên', color: '#0C7F68' },
+        { value: '18.500+', label: 'Bài thi thử', color: '#C2650A' },
+        { value: '+1.2', label: 'Band cải thiện', color: '#0C7F68' },
+      ],
+
+      features,
+      testimonials,
+      plans,
+      faqs: faqData,
+    };
+  }
+}
+
+</script>
+</body>
+</html>
