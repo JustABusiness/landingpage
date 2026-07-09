@@ -8,6 +8,14 @@
 <body>
 <x-dc>
 <helmet>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#C2650A">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="V-AELTIS">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="icon" href="./icons/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -18,6 +26,7 @@
     @keyframes pulseRing { 0% { box-shadow: 0 0 0 0 rgba(245,166,35,0.45); } 70% { box-shadow: 0 0 0 8px rgba(245,166,35,0); } 100% { box-shadow: 0 0 0 0 rgba(245,166,35,0); } }
     @keyframes swaySeed { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-4px) rotate(-2deg); } }
     @keyframes chatWiggle { 0%, 88%, 100% { transform: rotate(0deg); } 90% { transform: rotate(-14deg); } 92% { transform: rotate(12deg); } 94% { transform: rotate(-8deg); } 96% { transform: rotate(6deg); } 98% { transform: rotate(0deg); } }
+    @keyframes bellRing { 0%, 85%, 100% { transform: rotate(0deg); } 87% { transform: rotate(-16deg); } 89% { transform: rotate(14deg); } 91% { transform: rotate(-10deg); } 93% { transform: rotate(8deg); } 95% { transform: rotate(-4deg); } 97% { transform: rotate(0deg); } }
   </style>
 </helmet>
 
@@ -29,8 +38,8 @@
   <sc-if value="{{ showLoginScreen }}" hint-placeholder-val="{{ false }}">
   <div style="min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:40px 20px; background:linear-gradient(160deg,var(--page-bg) 0%,var(--tint) 40%,#F2FAF6 100%);">
     <div style="display:flex; align-items:center; gap:10px; align-self:flex-start; margin-left:calc(50% - 227px);">
-      <div style="width:36px; height:36px; border-radius:11px; background:conic-gradient(from 200deg,#E0472C,#EE8A3C,#EAB23C,#3EA45A,#2BA199,#2E6FD6,#E0472C); display:flex; align-items:center; justify-content:center;">
-        <div style="width:26px; height:26px; border-radius:8px; background:#17202B; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; color:#fff; font-family:'Plus Jakarta Sans',sans-serif;">V</div>
+      <div style="width:36px; height:36px; border-radius:11px; background:conic-gradient(from 200deg,#E0472C,#EE8A3C,#EAB23C,#3EA45A,#2BA199,#2E6FD6,#E0472C); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(23,32,43,0.18);">
+        <img src="./logo-icon.jpeg" alt="V" style="width:26px; height:26px; border-radius:8px; object-fit:cover;" />
       </div>
       <span style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:17px; color:#C2650A;">V-AELTIS</span>
     </div>
@@ -89,10 +98,10 @@
   <!-- ============================================================ -->
   <sc-if value="{{ showGuestShell }}" hint-placeholder-val="{{ true }}">
   <div style="display:flex; min-height:100vh;">
-    <aside style="width:230px; flex:0 0 auto; background:var(--surface); border-right:1px solid var(--border); display:flex; flex-direction:column; padding:20px 16px; position:sticky; top:0; height:100vh;">
+    <aside style="width:230px; flex:0 0 auto; background:var(--surface); border-right:1px solid var(--border); display:{{ asideDisplay }}; flex-direction:column; padding:20px 16px; position:sticky; top:0; height:100vh;">
       <div style="display:flex; align-items:center; gap:10px; padding:6px 6px 22px;">
         <div style="width:34px; height:34px; border-radius:10px; background:conic-gradient(from 200deg,#E0472C,#EE8A3C,#EAB23C,#3EA45A,#2BA199,#2E6FD6,#E0472C); display:flex; align-items:center; justify-content:center;">
-          <div style="width:25px; height:25px; border-radius:7px; background:#17202B; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:12px; color:#fff; font-family:'Plus Jakarta Sans',sans-serif;">V</div>
+          <img src="./logo-icon.jpeg" alt="V" style="width:25px; height:25px; border-radius:7px; object-fit:cover;" />
         </div>
         <span style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:16px; color:#C2650A;">V-AELTIS</span>
       </div>
@@ -104,7 +113,7 @@
         </sc-for>
       </nav>
       <div style="flex:1;"></div>
-      <button onClick="{{ goLogin }}" style="border:none; cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:14px; color:#fff; background:linear-gradient(135deg,#F5A623,#C2650A); padding:12px; border-radius:12px;">Đăng nhập</button>
+      <button onClick="{{ goLogin }}" style="border:none; cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:14px; color:#fff; background:linear-gradient(135deg,#F5A623,#C2650A); padding:12px; border-radius:12px;">{{ loginLabel }}</button>
 
       <!-- chat trigger lives inside the fixed sidebar, below all nav/content — never overlaps scrollable main content -->
       <div style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border); display:flex; flex-direction:column; align-items:center; gap:8px;">
@@ -116,31 +125,67 @@
             <span style="font-size:17px;">💬</span>
           </button>
         </div>
-        <div style="font-size:10.5px; font-weight:700; color:var(--text-muted);">Chat với V-AELTIS</div>
+        <div style="font-size:10.5px; font-weight:700; color:var(--text-muted);">{{ chatWithLabel }}</div>
       </div>
     </aside>
 
     <div style="flex:1 1 auto; min-width:0;">
       <header style="height:66px; display:flex; align-items:center; gap:14px; padding:0 28px; border-bottom:1px solid var(--border); background:var(--surface); position:sticky; top:0; z-index:5;">
+        <button onClick="{{ toggleMobileMenu }}" style="display:{{ hamburgerDisplay }}; align-items:center; justify-content:center; width:38px; height:38px; border-radius:11px; border:1px solid var(--border); background:var(--surface); cursor:pointer; font-size:17px; flex:0 0 auto;">☰</button>
         <div style="flex:1;"></div>
         <div style="display:flex; background:var(--tint); border-radius:999px; padding:3px;">
-          <button style="border:none; cursor:pointer; font-family:inherit; font-size:12px; font-weight:700; padding:7px 12px; border-radius:999px; background:#17202B; color:#fff;">VI</button>
-          <button style="border:none; cursor:pointer; font-family:inherit; font-size:12px; font-weight:700; padding:7px 12px; border-radius:999px; background:transparent; color:var(--text-faint);">EN</button>
+          <button onClick="{{ setLangVi }}" style="border:none; cursor:pointer; font-family:inherit; font-size:12px; font-weight:700; padding:7px 12px; border-radius:999px; background:{{ langViBg }}; color:{{ langViColor }};">VI</button>
+          <button onClick="{{ setLangEn }}" style="border:none; cursor:pointer; font-family:inherit; font-size:12px; font-weight:700; padding:7px 12px; border-radius:999px; background:{{ langEnBg }}; color:{{ langEnColor }};">EN</button>
         </div>
-        <button style="width:38px; height:38px; border-radius:11px; border:1px solid var(--border); background:var(--surface); cursor:pointer; font-size:15px;">☀️</button>
-        <button onClick="{{ goLogin }}" style="border:none; cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:14px; color:#fff; background:linear-gradient(135deg,#F5A623,#C2650A); padding:10px 20px; border-radius:11px;">Đăng nhập</button>
+        <button onClick="{{ toggleTheme }}" title="Chế độ sáng / tối" style="width:38px; height:38px; border-radius:11px; border:1px solid var(--border); background:var(--surface); cursor:pointer; font-size:15px; transition:background 0.15s ease;" style-hover="background:var(--tint);">{{ themeToggleIcon }}</button>
+        <button onClick="{{ goLogin }}" style="border:none; cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:14px; color:#fff; background:linear-gradient(135deg,#F5A623,#C2650A); padding:10px 20px; border-radius:11px;">{{ loginLabel }}</button>
       </header>
 
-      <main style="padding:32px 36px; max-width:1100px;">
+      <!-- MOBILE: full-screen hamburger menu overlay -->
+      <div style="display:{{ mobileMenuDisplay }}; position:fixed; inset:0; z-index:60; background:var(--page-bg); flex-direction:column; padding:20px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:24px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div style="width:32px; height:32px; border-radius:9px; background:conic-gradient(from 200deg,#E0472C,#EE8A3C,#EAB23C,#3EA45A,#2BA199,#2E6FD6,#E0472C); display:flex; align-items:center; justify-content:center;">
+              <img src="./logo-icon.jpeg" alt="V" style="width:23px; height:23px; border-radius:6px; object-fit:cover;" />
+            </div>
+            <span style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:16px; color:#C2650A;">V-AELTIS</span>
+          </div>
+          <button onClick="{{ closeMobileMenu }}" style="width:38px; height:38px; border-radius:11px; border:1px solid var(--border); background:var(--surface); cursor:pointer; font-size:16px;">✕</button>
+        </div>
+        <nav style="display:flex; flex-direction:column; gap:6px;">
+          <sc-for list="{{ guestNav }}" as="it" hint-placeholder-count="3">
+            <button onClick="{{ it.onClick }}" style="display:flex; align-items:center; gap:13px; border:none; cursor:pointer; text-align:left; font-family:inherit; font-size:16px; font-weight:600; padding:14px 16px; border-radius:13px; background:{{ it.bg }}; color:{{ it.color }};">
+              <span style="font-size:19px;">{{ it.icon }}</span>{{ it.label }}
+            </button>
+          </sc-for>
+        </nav>
+        <div style="flex:1;"></div>
+        <button onClick="{{ goLogin }}" style="border:none; cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:15px; color:#fff; background:linear-gradient(135deg,#F5A623,#C2650A); padding:14px; border-radius:13px;">{{ loginLabel }}</button>
+      </div>
+
+      <!-- MOBILE: bottom tab bar -->
+      <div style="display:{{ bottomNavDisplay }}; position:fixed; left:0; right:0; bottom:0; z-index:40; background:var(--surface); border-top:1px solid var(--border); padding:8px 6px calc(env(safe-area-inset-bottom,0px) + 6px); align-items:center; justify-content:space-around;">
+        <sc-for list="{{ guestNav }}" as="it" hint-placeholder-count="3">
+          <button onClick="{{ it.onClick }}" style="display:flex; flex-direction:column; align-items:center; gap:3px; border:none; background:transparent; cursor:pointer; font-family:inherit; padding:4px 10px; color:{{ it.bottomColor }};">
+            <span style="font-size:19px;">{{ it.icon }}</span>
+            <span style="font-size:10px; font-weight:700;">{{ it.label }}</span>
+          </button>
+        </sc-for>
+      </div>
+
+      <!-- MOBILE: floating chat FAB (sits above bottom tab bar, out of the way) -->
+      <button onClick="{{ toggleChat }}" title="Chat với V-AELTIS" style="display:{{ mobileFabDisplay }}; position:fixed; right:14px; bottom:{{ mobileFabBottom }}; z-index:41; width:48px; height:48px; border-radius:50%; border:none; background:linear-gradient(135deg,#00C6FF,#0068FF); cursor:pointer; align-items:center; justify-content:center; box-shadow:0 8px 20px rgba(0,104,255,0.35); font-size:21px; animation:chatWiggle 3.4s ease-in-out infinite;">💬</button>
+
+      <main style="padding:{{ mainPadding }}; max-width:{{ mainMaxWidth }};">
         <sc-if value="{{ isGuestHome }}" hint-placeholder-val="{{ true }}">
         <div style="border-radius:24px; background:linear-gradient(120deg,#FDECD3,#DCF3EC); padding:36px 40px; margin-bottom:34px;">
-          <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:27px; letter-spacing:-0.6px; color:var(--text); margin-bottom:10px;">Sẵn sàng chinh phục IELTS?</div>
-          <div style="font-size:15px; color:var(--text-muted); max-width:480px; margin-bottom:22px;">Thi thử Speaking &amp; Writing với AI Examiner, nhận band điểm và sửa lỗi ngay lập tức.</div>
+          <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:27px; letter-spacing:-0.6px; color:#17202B; margin-bottom:10px;">Sẵn sàng chinh phục IELTS?</div>
+          <div style="font-size:15px; color:#5B6472; max-width:480px; margin-bottom:22px;">Thi thử Speaking &amp; Writing với AI Examiner, nhận band điểm và sửa lỗi ngay lập tức.</div>
           <button onClick="{{ goLogin }}" style="border:none; cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:14.5px; color:#fff; background:linear-gradient(135deg,#F5A623,#C2650A); padding:13px 24px; border-radius:13px; box-shadow:0 10px 22px rgba(194,101,10,0.25);">Bắt đầu thi thử →</button>
         </div>
 
         <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:18px; margin-bottom:16px;">Đề thi nổi bật</div>
-        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:36px;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-bottom:36px;">
           <sc-for list="{{ featuredTests }}" as="t" hint-placeholder-count="3">
             <div style="background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:20px;">
               <div style="width:38px; height:38px; border-radius:11px; background:{{ t.bg }}; display:flex; align-items:center; justify-content:center; font-size:17px; margin-bottom:12px;">{{ t.icon }}</div>
@@ -194,7 +239,7 @@
           </div>
 
           <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:16.5px; margin-bottom:14px;">📂 Luyện theo chủ đề</div>
-          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:32px;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-bottom:32px;">
             <sc-for list="{{ topics }}" as="tp" hint-placeholder-count="6">
               <div style="background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:18px; display:flex; align-items:center; gap:13px;">
                 <div style="width:40px; height:40px; border-radius:12px; background:{{ tp.bg }}; display:flex; align-items:center; justify-content:center; font-size:19px; flex:0 0 auto;">{{ tp.icon }}</div>
@@ -207,7 +252,7 @@
           </div>
 
           <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:16.5px; margin-bottom:14px;">🎯 Từ vựng theo band điểm</div>
-          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:32px;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-bottom:32px;">
             <sc-for list="{{ vocabBands }}" as="v" hint-placeholder-count="3">
               <div style="background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:18px;">
                 <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
@@ -220,7 +265,7 @@
           </div>
 
           <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:16.5px; margin-bottom:14px;">✍️ Bài mẫu Writing theo Task</div>
-          <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:14px;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px;">
             <sc-for list="{{ writingSamples }}" as="w" hint-placeholder-count="4">
               <div style="background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:18px;">
                 <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
@@ -237,7 +282,7 @@
 
         <!-- guest: pricing (upgrading requires login) -->
         <sc-if value="{{ isGuestPricing }}" hint-placeholder-val="{{ false }}">
-        <div style="max-width:980px;">
+        <div style="max-width:980px; margin:0 auto;">
           <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:26px; letter-spacing:-0.5px; margin-bottom:6px;">Bảng giá</div>
           <div style="font-size:14.5px; color:var(--text-muted); margin-bottom:24px;">Chọn gói phù hợp với mục tiêu luyện thi. <a href="#" onClick="{{ goLogin }}" style="color:#C2650A; font-weight:700;">Đăng nhập</a> để đăng ký gói.</div>
 
@@ -248,7 +293,7 @@
             </div>
           </div>
 
-          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:18px; align-items:start;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; align-items:start;">
             <sc-for list="{{ billingPlans }}" as="p" hint-placeholder-count="3">
               <div style="background:var(--surface); border:{{ p.border }}; border-radius:20px; padding:26px; position:relative;">
                 <sc-if value="{{ p.popular }}" hint-placeholder-val="{{ false }}">
@@ -283,20 +328,16 @@
   <!-- ============================================================ -->
   <sc-if value="{{ showDashShell }}" hint-placeholder-val="{{ false }}">
   <div style="display:flex; min-height:100vh;">
-    <aside style="width:{{ sidebarWidth }}; flex:0 0 auto; background:var(--surface); border-right:1px solid var(--border); display:flex; flex-direction:column; padding:20px 16px; position:sticky; top:0; height:100vh; transition:width 0.18s ease;">
+    <aside style="width:{{ sidebarWidth }}; flex:0 0 auto; background:var(--surface); border-right:1px solid var(--border); display:{{ asideDisplay }}; flex-direction:column; padding:20px 16px; position:sticky; top:0; height:100vh; transition:width 0.18s ease;">
+      <button onClick="{{ toggleSidebar }}" title="Thu gọn / mở rộng" style="position:absolute; top:26px; right:-13px; z-index:6; border:1px solid var(--border-strong); background:var(--surface); cursor:pointer; width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; color:var(--text-muted); box-shadow:0 2px 8px rgba(23,32,43,0.12); transition:background 0.15s ease, color 0.15s ease;" style-hover="background:var(--tint); color:#C2650A;">{{ sidebarToggleIcon }}</button>
       <div style="display:flex; align-items:center; gap:10px; padding:6px 6px 22px; justify-content:{{ sidebarLogoJustify }};">
         <div style="width:34px; height:34px; flex:0 0 auto; border-radius:10px; background:conic-gradient(from 200deg,#E0472C,#EE8A3C,#EAB23C,#3EA45A,#2BA199,#2E6FD6,#E0472C); display:flex; align-items:center; justify-content:center;">
-          <div style="width:25px; height:25px; border-radius:7px; background:#17202B; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:12px; color:#fff; font-family:'Plus Jakarta Sans',sans-serif;">V</div>
+          <img src="./logo-icon.jpeg" alt="V" style="width:25px; height:25px; border-radius:7px; object-fit:cover;" />
         </div>
         <sc-if value="{{ sidebarExpanded }}" hint-placeholder-val="{{ true }}">
           <span style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:16px; color:#C2650A; white-space:nowrap;">V-AELTIS</span>
-          <div style="flex:1;"></div>
-          <button onClick="{{ toggleSidebar }}" title="Thu gọn / mở rộng" style="border:1px solid var(--border-strong); background:var(--input-bg); cursor:pointer; width:30px; height:30px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:13px; color:var(--text-muted); flex:0 0 auto;">{{ sidebarToggleIcon }}</button>
         </sc-if>
       </div>
-      <sc-if value="{{ sidebarCollapsed }}" hint-placeholder-val="{{ false }}">
-        <button onClick="{{ toggleSidebar }}" title="Thu gọn / mở rộng" style="align-self:center; border:1px solid var(--border-strong); background:var(--input-bg); cursor:pointer; width:30px; height:30px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:13px; margin-bottom:12px; color:var(--text-muted);">{{ sidebarToggleIcon }}</button>
-      </sc-if>
       <nav style="display:flex; flex-direction:column; gap:4px;">
         <sc-for list="{{ dashNav }}" as="it" hint-placeholder-count="5">
           <button onClick="{{ it.onClick }}" title="{{ it.label }}" style="display:flex; align-items:center; gap:11px; border:none; cursor:pointer; text-align:left; font-family:inherit; font-size:14px; font-weight:600; padding:11px 13px; border-radius:11px; background:{{ it.bg }}; color:{{ it.color }}; justify-content:{{ sidebarNavJustify }};">
@@ -310,7 +351,7 @@
         <sc-if value="{{ sidebarExpanded }}" hint-placeholder-val="{{ true }}">
         <div style="flex:1; min-width:0;">
           <div style="font-size:13px; font-weight:700; color:var(--text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ userName }}</div>
-          <div onClick="{{ logout }}" style="font-size:11.5px; color:#C2650A; cursor:pointer; font-weight:600;">Đăng xuất</div>
+          <div onClick="{{ logout }}" style="font-size:11.5px; color:#C2650A; cursor:pointer; font-weight:600;">{{ logoutLabel }}</div>
         </div>
         </sc-if>
       </div>
@@ -325,28 +366,29 @@
             <span style="font-size:17px;">💬</span>
           </button>
         </div>
-        <div style="font-size:10.5px; font-weight:700; color:var(--text-muted);">Chat với V-AELTIS</div>
+        <div style="font-size:10.5px; font-weight:700; color:var(--text-muted);">{{ chatWithLabel }}</div>
       </div>
     </aside>
 
     <div style="flex:1 1 auto; min-width:0;">
-      <header style="min-height:66px; display:flex; align-items:center; gap:14px; padding:10px 28px; border-bottom:1px solid var(--border); background:var(--surface); position:sticky; top:0; z-index:5; flex-wrap:wrap;">
-        <div style="display:flex; align-items:center; gap:9px; background:var(--input-bg); border:1px solid var(--border); border-radius:11px; padding:9px 13px; width:280px; max-width:30vw;">
-          <span style="font-size:14px; color:var(--text-faint);">🔍</span>
-          <input placeholder="Tìm bài thi, chủ đề…" style="border:none; background:transparent; outline:none; font-family:inherit; font-size:13.5px; width:100%;" />
+      <header style="min-height:66px; display:flex; align-items:center; gap:{{ headerGap }}; padding:10px {{ headerPadX }}; border-bottom:1px solid var(--border); background:var(--surface); position:sticky; top:0; z-index:5; flex-wrap:nowrap;">
+        <button onClick="{{ toggleMobileMenu }}" style="display:{{ hamburgerDisplay }}; align-items:center; justify-content:center; width:38px; height:38px; border-radius:11px; border:1px solid var(--border); background:var(--surface); cursor:pointer; font-size:17px; flex:0 0 auto;">☰</button>
+        <div style="display:flex; align-items:center; gap:9px; background:var(--input-bg); border:1px solid var(--border); border-radius:11px; padding:9px 13px; flex:1 1 auto; min-width:0; max-width:{{ searchMaxW }};">
+          <span style="font-size:14px; color:var(--text-faint); flex:0 0 auto;">🔍</span>
+          <input placeholder="{{ searchPlaceholder }}" style="border:none; background:transparent; outline:none; font-family:inherit; font-size:13.5px; width:100%; min-width:0;" />
         </div>
         <div style="flex:1;"></div>
-        <div style="display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--text-muted); font-style:italic; max-width:380px; padding:8px 14px; background:var(--input-bg); border:1px solid var(--border); border-radius:11px; line-height:1.4;">
+        <div style="display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--text-muted); font-style:italic; max-width:380px; padding:8px 14px; background:var(--input-bg); border:1px solid var(--border); border-radius:11px; line-height:1.4; display:{{ quoteDisplay }};">
           <span style="flex:0 0 auto;">💭</span><span style="white-space:normal;">{{ dailyQuote }}</span>
         </div>
-        <div style="display:flex; background:var(--tint); border-radius:999px; padding:3px;">
-          <button style="border:none; cursor:pointer; font-family:inherit; font-size:12px; font-weight:700; padding:7px 12px; border-radius:999px; background:#17202B; color:#fff;">VI</button>
-          <button style="border:none; cursor:pointer; font-family:inherit; font-size:12px; font-weight:700; padding:7px 12px; border-radius:999px; background:transparent; color:var(--text-faint);">EN</button>
+        <div style="display:flex; background:var(--tint); border-radius:999px; padding:3px; flex:0 0 auto;">
+          <button onClick="{{ setLangVi }}" style="border:none; cursor:pointer; font-family:inherit; font-size:12px; font-weight:700; padding:7px 12px; border-radius:999px; background:{{ langViBg }}; color:{{ langViColor }};">VI</button>
+          <button onClick="{{ setLangEn }}" style="border:none; cursor:pointer; font-family:inherit; font-size:12px; font-weight:700; padding:7px 12px; border-radius:999px; background:{{ langEnBg }}; color:{{ langEnColor }};">EN</button>
         </div>
-        <button style="width:38px; height:38px; border-radius:11px; border:1px solid var(--border); background:var(--surface); cursor:pointer; font-size:15px;">☀️</button>
-        <div style="position:relative;">
+        <button onClick="{{ toggleTheme }}" title="Chế độ sáng / tối" style="width:38px; height:38px; border-radius:11px; border:1px solid var(--border); background:var(--surface); cursor:pointer; font-size:15px; transition:background 0.15s ease; flex:0 0 auto;" style-hover="background:var(--tint);">{{ themeToggleIcon }}</button>
+        <div style="position:relative; flex:0 0 auto;">
           <button onClick="{{ toggleNotif }}" style="width:38px; height:38px; border-radius:11px; border:1px solid var(--border); background:var(--surface); cursor:pointer; font-size:15px; position:relative;">
-            🔔<span style="position:absolute; top:8px; right:9px; width:7px; height:7px; border-radius:50%; background:#E0472C; border:1.5px solid #fff;"></span>
+            <span style="display:inline-block; animation:{{ bellAnim }};">🔔</span><span style="position:absolute; top:8px; right:9px; width:7px; height:7px; border-radius:50%; background:#E0472C; border:1.5px solid #fff;"></span>
           </button>
           <sc-if value="{{ notifOpen }}" hint-placeholder-val="{{ false }}">
             <div style="position:absolute; top:48px; right:0; width:320px; background:var(--surface); border:1px solid var(--border); border-radius:16px; box-shadow:0 16px 40px rgba(23,32,43,0.18); z-index:20; overflow:hidden;">
@@ -368,16 +410,54 @@
         </div>
       </header>
 
-      <main style="padding:30px 32px;">
+      <!-- MOBILE: full-screen hamburger menu overlay -->
+      <div style="display:{{ mobileMenuDisplay }}; position:fixed; inset:0; z-index:60; background:var(--page-bg); flex-direction:column; padding:20px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:24px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div style="width:32px; height:32px; border-radius:9px; background:conic-gradient(from 200deg,#E0472C,#EE8A3C,#EAB23C,#3EA45A,#2BA199,#2E6FD6,#E0472C); display:flex; align-items:center; justify-content:center;">
+              <img src="./logo-icon.jpeg" alt="V" style="width:23px; height:23px; border-radius:6px; object-fit:cover;" />
+            </div>
+            <span style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:16px; color:#C2650A;">V-AELTIS</span>
+          </div>
+          <button onClick="{{ closeMobileMenu }}" style="width:38px; height:38px; border-radius:11px; border:1px solid var(--border); background:var(--surface); cursor:pointer; font-size:16px;">✕</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; padding:12px; background:var(--surface); border:1px solid var(--border); border-radius:14px; margin-bottom:18px;">
+          <div style="width:36px; height:36px; flex:0 0 auto; border-radius:50%; background:{{ userAvatarGradient }}; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:13px; font-family:'Plus Jakarta Sans',sans-serif;">{{ userInitials }}</div>
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:13.5px; font-weight:700; color:var(--text);">{{ userName }}</div>
+            <div onClick="{{ logout }}" style="font-size:11.5px; color:#C2650A; cursor:pointer; font-weight:600;">{{ logoutLabel }}</div>
+          </div>
+        </div>
+        <nav style="display:flex; flex-direction:column; gap:6px; overflow-y:auto;">
+          <sc-for list="{{ dashNav }}" as="it" hint-placeholder-count="8">
+            <button onClick="{{ it.onClick }}" style="display:flex; align-items:center; gap:13px; border:none; cursor:pointer; text-align:left; font-family:inherit; font-size:16px; font-weight:600; padding:14px 16px; border-radius:13px; background:{{ it.bg }}; color:{{ it.color }};">
+              <span style="font-size:19px;">{{ it.icon }}</span>{{ it.label }}
+            </button>
+          </sc-for>
+        </nav>
+      </div>
 
-        <!-- ============ DASHBOARD HOME ============ -->
+      <!-- MOBILE: bottom tab bar -->
+      <div style="display:{{ bottomNavDisplay }}; position:fixed; left:0; right:0; bottom:0; z-index:40; background:var(--surface); border-top:1px solid var(--border); padding:8px 4px calc(env(safe-area-inset-bottom,0px) + 6px); align-items:center; justify-content:space-around;">
+        <sc-for list="{{ bottomNavItems }}" as="it" hint-placeholder-count="5">
+          <button onClick="{{ it.onClick }}" style="display:flex; flex-direction:column; align-items:center; gap:3px; border:none; background:transparent; cursor:pointer; font-family:inherit; padding:4px 8px; color:{{ it.bottomColor }};">
+            <span style="font-size:19px;">{{ it.icon }}</span>
+            <span style="font-size:10px; font-weight:700;">{{ it.label }}</span>
+          </button>
+        </sc-for>
+      </div>
+
+      <!-- MOBILE: floating chat FAB (sits above bottom tab bar, out of the way) -->
+      <button onClick="{{ toggleChat }}" title="Chat với V-AELTIS" style="display:{{ mobileFabDisplay }}; position:fixed; right:14px; bottom:{{ mobileFabBottom }}; z-index:41; width:48px; height:48px; border-radius:50%; border:none; background:linear-gradient(135deg,#00C6FF,#0068FF); cursor:pointer; align-items:center; justify-content:center; box-shadow:0 8px 20px rgba(0,104,255,0.35); font-size:21px; animation:chatWiggle 3.4s ease-in-out infinite;">💬</button>
+
+      <main style="padding:{{ mainPadding }}; max-width:{{ mainMaxWidth }};">
         <sc-if value="{{ isDashHome }}" hint-placeholder-val="{{ true }}">
-        <div style="display:grid; grid-template-columns:1fr 320px; gap:24px; align-items:start;">
+        <div style="display:grid; grid-template-columns:{{ homeGridCols }}; gap:24px; align-items:start;">
           <div style="min-width:0;">
             <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:26px; letter-spacing:-0.5px; margin-bottom:4px;">Chào mừng trở lại, {{ userName }}!</div>
             <div style="font-size:14.5px; color:var(--text-muted); margin-bottom:24px;">Theo dõi tiến độ và cải thiện điểm IELTS của bạn</div>
 
-            <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:20px;">
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:16px; margin-bottom:20px;">
               <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
                 <div style="background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:18px;">
                   <div style="font-size:11.5px; font-weight:700; letter-spacing:0.5px; color:var(--text-faint); text-transform:uppercase; margin-bottom:10px;">{{ k.label }}</div>
@@ -398,7 +478,7 @@
               <div style="height:8px; border-radius:999px; background:#F1F4F1; overflow:hidden;"><div style="height:100%; width:83%; border-radius:999px; background:linear-gradient(90deg,#F5A623,#C2650A);"></div></div>
             </div>
 
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px;">
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-bottom:20px;">
               <div style="background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:20px;">
                 <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
                   <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:15px;">Đánh giá kỹ năng</div>
@@ -500,17 +580,17 @@
 
           <!-- ===== RIGHT: STREAK / GAMIFICATION PANEL ===== -->
           <div style="display:flex; flex-direction:column; gap:16px;">
-            <div style="background:linear-gradient(160deg,#FDECD3,#fff); border:1px solid rgba(245,166,35,0.25); border-radius:20px; padding:20px;">
+            <div style="background:linear-gradient(160deg,#FDECD3,#fff); border:1px solid rgba(245,166,35,0.25); border-radius:20px; padding:20px; color:#17202B;">
               <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
-                <div style="font-size:12px; font-weight:700; color:var(--text-faint);">ONG CHĂM CHỈ CỦA BẠN</div>
+                <div style="font-size:12px; font-weight:700; color:#8A99AD;">ONG CHĂM CHỈ CỦA BẠN</div>
                 <div style="font-size:12px; color:#0C7F68; font-weight:700;">Cấp {{ catStageNum }}/7</div>
               </div>
               <div style="display:flex; justify-content:center; padding:14px 0;">
-                <div style="width:84px; height:84px; border-radius:22px; background:var(--surface); display:flex; align-items:center; justify-content:center; font-size:42px; box-shadow:0 6px 16px var(--border); animation:swaySeed 3s ease-in-out infinite;">{{ catEmoji }}</div>
+                <div style="width:84px; height:84px; border-radius:22px; background:#fff; display:flex; align-items:center; justify-content:center; font-size:42px; box-shadow:0 6px 16px rgba(23,32,43,0.08); animation:swaySeed 3s ease-in-out infinite;">{{ catEmoji }}</div>
               </div>
-              <div style="text-align:center; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:14.5px; margin-bottom:2px;">{{ catStageLabel }}</div>
+              <div style="text-align:center; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:14.5px; margin-bottom:2px; color:#17202B;">{{ catStageLabel }}</div>
               <div style="height:6px; border-radius:999px; background:#F1F4F1; overflow:hidden; margin-top:10px;"><div style="height:100%; width:{{ catProgressPct }}; border-radius:999px; background:linear-gradient(90deg,#F5A623,#C2650A);"></div></div>
-              <div style="text-align:center; font-size:12px; color:var(--text-faint); font-style:italic; margin-top:10px;">{{ catStageDesc }}</div>
+              <div style="text-align:center; font-size:12px; color:#8A99AD; font-style:italic; margin-top:10px;">{{ catStageDesc }}</div>
             </div>
 
             <div style="background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:20px;">
@@ -572,7 +652,7 @@
         <!-- ============ WRITING STUB ============ -->
         <!-- ============ WRITING: TOPIC PICKER ============ -->
         <sc-if value="{{ isWritingTopicsPage }}" hint-placeholder-val="{{ false }}">
-        <div style="max-width:1040px;">
+        <div style="max-width:1040px; margin:0 auto;">
           <sc-if value="{{ hasWritingCancelledMsg }}" hint-placeholder-val="{{ false }}">
             <div style="background:#FBE4E1; border:1px solid rgba(192,57,43,0.25); color:#B03A2E; border-radius:14px; padding:14px 18px; font-size:13.5px; margin-bottom:20px;">⚠️ {{ writingCancelledMsg }}</div>
           </sc-if>
@@ -592,13 +672,13 @@
           <button onClick="{{ startWritingRandom }}" style="display:flex; align-items:center; gap:14px; width:100%; border:none; cursor:pointer; background:linear-gradient(120deg,#FDECD3,#DCF3EC); border-radius:18px; padding:20px 22px; text-align:left; margin-bottom:26px;">
             <span style="font-size:26px;">🎲</span>
             <span style="flex:1 1 auto;">
-              <span style="display:block; font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:16px; color:var(--text);">Làm đề ngẫu nhiên</span>
-              <span style="display:block; font-size:12.5px; color:var(--text-muted); margin-top:2px;">Hệ thống chọn ngẫu nhiên Task 1 &amp; Task 2 — giống bài thi thật.</span>
+              <span style="display:block; font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:16px; color:#17202B;">Làm đề ngẫu nhiên</span>
+              <span style="display:block; font-size:12.5px; color:#5B6472; margin-top:2px;">Hệ thống chọn ngẫu nhiên Task 1 &amp; Task 2 — giống bài thi thật.</span>
             </span>
             <span style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:13.5px; color:#C2650A;">Bắt đầu ngay →</span>
           </button>
 
-          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px;">
             <sc-for list="{{ writingTopics }}" as="t" hint-placeholder-count="4">
               <div style="background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:20px; display:flex; flex-direction:column;">
                 <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
@@ -626,7 +706,7 @@
 
         <!-- ============ WRITING: HISTORY ============ -->
         <sc-if value="{{ isWritingHistoryPage }}" hint-placeholder-val="{{ false }}">
-        <div style="max-width:820px;">
+        <div style="max-width:820px; margin:0 auto;">
           <div style="display:flex; gap:8px; margin-bottom:22px;">
             <button onClick="{{ setWritingPageTopics }}" style="border:none; cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:13.5px; padding:9px 16px; border-radius:11px; background:{{ writingTabTopicsBg }}; color:{{ writingTabTopicsColor }};">Chọn đề</button>
             <button onClick="{{ setWritingPageHistory }}" style="border:none; cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:13.5px; padding:9px 16px; border-radius:11px; background:{{ writingTabHistoryBg }}; color:{{ writingTabHistoryColor }};">Lịch sử bài làm</button>
@@ -662,7 +742,7 @@
             <button onClick="{{ setWritingTask2 }}" style="border:none; cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:14px; padding:11px 20px; border-radius:13px; background:{{ writingTask2TabBg }}; color:{{ writingTask2TabColor }};">Task 2: Essay</button>
           </div>
 
-          <div style="display:grid; grid-template-columns:1.6fr 1fr; gap:18px; margin-bottom:22px; align-items:start;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; margin-bottom:22px; align-items:start;">
             <div style="background:var(--tint); border:1px solid rgba(245,166,35,0.25); border-radius:18px; padding:22px;">
               <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:17px; margin-bottom:4px;">{{ currentWritingLabel }}</div>
               <div style="font-size:12.5px; color:var(--text-faint); margin-bottom:14px;">Viết ít nhất {{ currentWritingMin }} từ</div>
@@ -772,7 +852,7 @@
 
         <!-- ============ WRITING: RESULT ============ -->
         <sc-if value="{{ isWritingResult }}" hint-placeholder-val="{{ false }}">
-        <div style="max-width:820px;">
+        <div style="max-width:820px; margin:0 auto;">
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:20px;">
             <div>
               <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:20px;">Writing · Task 2: Đã chấm</div>
@@ -892,7 +972,7 @@
 
         <!-- ============ SPEAKING ============ -->
         <sc-if value="{{ isSpeakingPage }}" hint-placeholder-val="{{ false }}">
-        <div style="max-width:820px;">
+        <div style="max-width:820px; margin:0 auto;">
 
           <sc-if value="{{ hasCancelledMsg }}" hint-placeholder-val="{{ false }}">
             <div style="background:#FBE4E1; border:1px solid rgba(192,57,43,0.25); color:#B03A2E; border-radius:14px; padding:14px 18px; font-size:13.5px; margin-bottom:20px;">⚠️ {{ speakingCancelledMsg }}</div>
@@ -951,7 +1031,7 @@
               <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:19px; margin-bottom:6px;">🎥 Kiểm tra thiết bị</div>
               <div style="font-size:13.5px; color:var(--text-muted); margin-bottom:20px;">Cấp quyền Micro và Camera để bắt đầu — hệ thống sẽ giám sát trong lúc thi.</div>
               <div style="width:100%; aspect-ratio:16/9; border-radius:14px; overflow:hidden; background:#17202B; margin-bottom:18px;">
-                <img src="./random.jpg" alt="Xem trước camera" style="width:100%; height:100%; object-fit:cover;" />
+               <img src="./random.jpg" alt="Xem trước camera" style="width:100%; height:100%; object-fit:cover;" />
               </div>
               <div style="display:flex; gap:12px; margin-bottom:22px;">
                 <button onClick="{{ allowMic }}" style="flex:1 1 0; border:1px solid var(--border-strong); cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:13px; color:var(--text); background:var(--input-bg); padding:11px; border-radius:11px;">🎙️ {{ micBtnLabel }}</button>
@@ -1086,8 +1166,8 @@
 
         <!-- ============ SPEAKING EXAM — FULLSCREEN FOCUS MODE ============ -->
         <sc-if value="{{ examFocusOn }}" hint-placeholder-val="{{ false }}">
-          <div style="position:fixed; inset:0; z-index:90; background:linear-gradient(160deg,var(--page-bg) 0%,var(--tint) 40%,#F2FAF6 100%); padding:26px 32px; overflow-y:auto;">
-            <div style="display:flex; align-items:center; gap:16px; margin-bottom:24px;">
+          <div style="position:fixed; inset:0; z-index:90; background:linear-gradient(160deg,var(--page-bg) 0%,var(--tint) 40%,#F2FAF6 100%); padding:{{ examPadding }}; overflow-y:auto;">
+            <div style="display:flex; align-items:center; gap:16px; margin-bottom:24px; flex-wrap:wrap;">
               <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:20px;">IELTS Speaking Test</div>
               <div style="flex:1; height:6px; border-radius:999px; background:var(--border); overflow:hidden; max-width:400px;"><div style="height:100%; width:{{ examQNum }}0%; background:linear-gradient(90deg,#F5A623,#0FA98B); border-radius:999px;"></div></div>
               <div style="flex:1;"></div>
@@ -1107,10 +1187,10 @@
               </div>
             </sc-if>
 
-            <div style="display:grid; grid-template-columns:260px 1fr 260px; gap:20px; align-items:start;">
+            <div style="display:grid; grid-template-columns:{{ examGridCols }}; gap:20px; align-items:start;">
               <!-- examiner panel -->
               <div style="background:#17202B; border-radius:20px; overflow:hidden; position:relative; aspect-ratio:1/1.1;">
-                <img src="./giam khao nam ielts.jpg" alt="Examiner" style="width:100%; height:100%; object-fit:cover;" />
+                 <img src="./giam khao nam ielts.jpg" alt="Examiner" style="width:100%; height:100%; object-fit:cover;" />
                 <div style="position:absolute; top:12px; right:12px; width:64px; height:48px; border-radius:10px; overflow:hidden; background:#000; border:2px solid rgba(255,255,255,0.3);">
                   <img src="./random.jpg" alt="Bạn" style="width:100%; height:100%; object-fit:cover;" />
                 </div>
@@ -1197,7 +1277,7 @@
 
         <!-- ============ ACCOUNT / SETTINGS ============ -->
         <sc-if value="{{ isAccountPage }}" hint-placeholder-val="{{ false }}">
-        <div style="max-width:760px;">
+        <div style="max-width:760px; margin:0 auto;">
           <div style="display:flex; gap:8px; margin-bottom:22px;">
             <button onClick="{{ setAccountTabProfile }}" style="border:none; cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:13.5px; padding:10px 18px; border-radius:11px; background:{{ accountTabProfileBg }}; color:{{ accountTabProfileColor }};">Hồ sơ</button>
             <button onClick="{{ setAccountTabUsage }}" style="border:none; cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:13.5px; padding:10px 18px; border-radius:11px; background:{{ accountTabUsageBg }}; color:{{ accountTabUsageColor }};">Sử dụng</button>
@@ -1220,7 +1300,7 @@
           </div>
 
           <div style="font-size:12.5px; font-weight:700; color:var(--text-faint); letter-spacing:0.5px; margin-bottom:16px;">MỤC TIÊU HÀNG NGÀY</div>
-          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:16px;">
             <sc-for list="{{ goalSettings }}" as="g" hint-placeholder-count="3">
               <div style="background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:18px; text-align:center;">
                 <div style="font-size:20px; margin-bottom:8px;">{{ g.icon }}</div>
@@ -1293,7 +1373,7 @@
 
         <!-- ============ REFERRAL ============ -->
         <sc-if value="{{ isReferralPage }}" hint-placeholder-val="{{ false }}">
-        <div style="max-width:700px; display:flex; flex-direction:column; gap:20px;">
+        <div style="max-width:700px; margin:0 auto; display:flex; flex-direction:column; gap:20px;">
 
           <div style="border-radius:24px; background:linear-gradient(135deg,#17202B,#2A3444); padding:34px 36px; color:#fff; position:relative; overflow:hidden;">
             <div style="position:absolute; width:260px; height:260px; border-radius:50%; right:-90px; bottom:-110px; background:radial-gradient(circle,rgba(245,166,35,0.35),transparent 70%);"></div>
@@ -1327,7 +1407,7 @@
 
           <div style="background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:24px;">
             <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:16px; margin-bottom:16px;">Thành tích của bạn</div>
-            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:22px;">
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:14px; margin-bottom:22px;">
               <sc-for list="{{ refStats }}" as="s" hint-placeholder-count="3">
                 <div style="background:{{ s.bg }}; border:1px solid {{ s.border }}; border-radius:14px; padding:16px; text-align:center;">
                   <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:26px; color:{{ s.color }};">{{ s.value }}</div>
@@ -1402,7 +1482,7 @@
 
           <!-- Topics -->
           <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:16.5px; margin-bottom:14px;">📂 Luyện theo chủ đề</div>
-          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:32px;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-bottom:32px;">
             <sc-for list="{{ topics }}" as="tp" hint-placeholder-count="6">
               <div style="background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:18px; display:flex; align-items:center; gap:13px;">
                 <div style="width:40px; height:40px; border-radius:12px; background:{{ tp.bg }}; display:flex; align-items:center; justify-content:center; font-size:19px; flex:0 0 auto;">{{ tp.icon }}</div>
@@ -1416,7 +1496,7 @@
 
           <!-- Vocab by band -->
           <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:16.5px; margin-bottom:14px;">🎯 Từ vựng theo band điểm</div>
-          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:32px;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-bottom:32px;">
             <sc-for list="{{ vocabBands }}" as="v" hint-placeholder-count="3">
               <div style="background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:18px;">
                 <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
@@ -1430,7 +1510,7 @@
 
           <!-- Writing samples -->
           <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:16.5px; margin-bottom:14px;">✍️ Bài mẫu Writing theo Task</div>
-          <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:14px;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px;">
             <sc-for list="{{ writingSamples }}" as="w" hint-placeholder-count="4">
               <div style="background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:18px;">
                 <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
@@ -1447,7 +1527,7 @@
 
         <!-- ============ POMODORO ============ -->
         <sc-if value="{{ isPomodoroPage }}" hint-placeholder-val="{{ false }}">
-        <div style="max-width:640px;">
+        <div style="max-width:640px; margin:0 auto;">
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
             <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:26px; letter-spacing:-0.5px;">Phương pháp Pomodoro</div>
             <button onClick="{{ toggleFocusMode }}" style="border:1px solid rgba(23,32,43,0.15); background:var(--surface); cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:13px; color:var(--text); padding:9px 16px; border-radius:12px; display:flex; align-items:center; gap:7px;">🧘 Chế độ tập trung</button>
@@ -1456,11 +1536,11 @@
 
           <div style="background:{{ pomodoroBg }}; border-radius:26px; padding:40px; text-align:center; transition:background .3s;">
             <div style="display:inline-flex; align-items:center; gap:7px; background:rgba(255,255,255,0.5); padding:6px 14px; border-radius:999px; font-size:12.5px; font-weight:700; color:{{ pomodoroModeColor }}; margin-bottom:22px;">{{ pomodoroModeLabel }}</div>
-            <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:64px; letter-spacing:-2px; color:var(--text); font-variant-numeric:tabular-nums;">{{ pomodoroTimeLabel }}</div>
-            <div style="font-size:13px; color:var(--text-muted); margin-top:8px; margin-bottom:26px;">Pomodoro {{ pomodoroCount }}/4 · {{ pomodoroTaskLabel }}</div>
+            <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:64px; letter-spacing:-2px; color:#17202B; font-variant-numeric:tabular-nums;">{{ pomodoroTimeLabel }}</div>
+            <div style="font-size:13px; color:#5B6472; margin-top:8px; margin-bottom:26px;">Pomodoro {{ pomodoroCount }}/4 · {{ pomodoroTaskLabel }}</div>
             <div style="display:flex; align-items:center; justify-content:center; gap:12px;">
               <button onClick="{{ pomodoroToggle }}" style="border:none; cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:14.5px; color:#fff; background:linear-gradient(135deg,#F5A623,#C2650A); padding:13px 28px; border-radius:14px;">{{ pomodoroToggleLabel }}</button>
-              <button onClick="{{ pomodoroReset }}" style="border:1px solid rgba(23,32,43,0.15); cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:14.5px; color:var(--text); background:var(--surface); padding:13px 22px; border-radius:14px;">Đặt lại</button>
+              <button onClick="{{ pomodoroReset }}" style="border:1px solid rgba(23,32,43,0.15); cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:14.5px; color:#17202B; background:#fff; padding:13px 22px; border-radius:14px;">Đặt lại</button>
             </div>
           </div>
 
@@ -1517,20 +1597,20 @@
         <!-- ============ POMODORO FOCUS MODE OVERLAY ============ -->
         <sc-if value="{{ pomodoroFocusModeOn }}" hint-placeholder-val="{{ false }}">
           <div style="position:fixed; inset:0; z-index:80; background:{{ pomodoroBg }}; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
-            <button onClick="{{ toggleFocusMode }}" style="position:absolute; top:26px; right:26px; border:1px solid rgba(23,32,43,0.15); background:var(--surface); cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:13px; color:var(--text); padding:9px 16px; border-radius:12px;">✕ Thoát chế độ tập trung</button>
+            <button onClick="{{ toggleFocusMode }}" style="position:absolute; top:26px; right:26px; border:1px solid rgba(23,32,43,0.15); background:#fff; cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:13px; color:#17202B; padding:9px 16px; border-radius:12px;">✕ Thoát chế độ tập trung</button>
             <div style="display:inline-flex; align-items:center; gap:7px; background:rgba(255,255,255,0.6); padding:7px 16px; border-radius:999px; font-size:13.5px; font-weight:700; color:{{ pomodoroModeColor }}; margin-bottom:26px;">{{ pomodoroModeLabel }}</div>
-            <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:120px; letter-spacing:-4px; color:var(--text); font-variant-numeric:tabular-nums;">{{ pomodoroTimeLabel }}</div>
-            <div style="font-size:15px; color:var(--text-muted); margin-top:14px; margin-bottom:30px;">Pomodoro {{ pomodoroCount }}/4 · {{ pomodoroTaskLabel }}</div>
+            <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:120px; letter-spacing:-4px; color:#17202B; font-variant-numeric:tabular-nums;">{{ pomodoroTimeLabel }}</div>
+            <div style="font-size:15px; color:#5B6472; margin-top:14px; margin-bottom:30px;">Pomodoro {{ pomodoroCount }}/4 · {{ pomodoroTaskLabel }}</div>
             <div style="display:flex; align-items:center; justify-content:center; gap:14px;">
               <button onClick="{{ pomodoroToggle }}" style="border:none; cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:16px; color:#fff; background:linear-gradient(135deg,#F5A623,#C2650A); padding:15px 34px; border-radius:16px;">{{ pomodoroToggleLabel }}</button>
-              <button onClick="{{ pomodoroReset }}" style="border:1px solid rgba(23,32,43,0.15); cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:16px; color:var(--text); background:var(--surface); padding:15px 26px; border-radius:16px;">Đặt lại</button>
+              <button onClick="{{ pomodoroReset }}" style="border:1px solid rgba(23,32,43,0.15); cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:16px; color:#17202B; background:#fff; padding:15px 26px; border-radius:16px;">Đặt lại</button>
             </div>
           </div>
         </sc-if>
 
         <!-- ============ BILLING ============ -->
         <sc-if value="{{ isBillingPage }}" hint-placeholder-val="{{ false }}">
-        <div style="max-width:980px;">
+        <div style="max-width:980px; margin:0 auto;">
           <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:26px; letter-spacing:-0.5px; margin-bottom:6px;">Gói cước &amp; Thanh toán</div>
           <div style="font-size:14.5px; color:var(--text-muted); margin-bottom:24px;">Quản lý gói đăng ký và phương thức thanh toán của bạn.</div>
 
@@ -1546,7 +1626,7 @@
             </div>
           </div>
 
-          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:18px; align-items:start;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; align-items:start;">
             <sc-for list="{{ billingPlans }}" as="p" hint-placeholder-count="3">
               <div style="background:var(--surface); border:{{ p.border }}; border-radius:20px; padding:26px; position:relative;">
                 <sc-if value="{{ p.popular }}" hint-placeholder-val="{{ false }}">
@@ -1617,7 +1697,7 @@
   <sc-if value="{{ chatOpen }}" hint-placeholder-val="{{ false }}">
     <div style="position:fixed; left:16px; bottom:16px; z-index:51; width:320px; max-width:calc(100vw - 32px); height:420px; max-height:60vh; background:var(--surface); border-radius:18px; box-shadow:0 20px 50px rgba(23,32,43,0.25); display:flex; flex-direction:column; overflow:hidden;">
       <div style="background:#17202B; padding:14px 16px; display:flex; align-items:center; gap:10px; flex:0 0 auto;">
-        <div style="width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg,#F5A623,#0FA98B); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:13px; font-family:'Plus Jakarta Sans',sans-serif;">VA</div>
+        <img src="./logo-icon.jpeg" alt="VA" style="width:34px; height:34px; border-radius:50%; object-fit:cover; box-shadow:0 0 0 2px rgba(245,166,35,0.4);" />
         <div style="flex:1 1 auto; min-width:0;">
           <div style="font-size:13.5px; font-weight:700; color:#fff;">Đội ngũ hỗ trợ V-AELTIS</div>
           <div style="font-size:11px; color:#8FD9C4; display:flex; align-items:center; gap:5px;"><span style="width:6px; height:6px; border-radius:50%; background:#3EA45A; display:inline-block;"></span>Đang trực tuyến</div>
@@ -1721,6 +1801,8 @@ class Component extends DCLogic {
     historyDetailOpen: null, // index or null
     newsDetailOpen: null, // index or null
     sidebarCollapsed: false,
+    isMobile: false,
+    mobileMenuOpen: false,
     darkMode: false,
     language: 'vi',
     writingTimeLeft: 40 * 60,
@@ -1739,8 +1821,8 @@ class Component extends DCLogic {
   doLogin() { this.setState({ view: 'dashboard', dashPage: 'home' }); }
   logout() { this.setState({ view: 'guest', dashPage: 'home' }); }
   goAccount() { this.setState({ dashPage: 'account' }); }
-  setDashPage(p) { this.setState({ dashPage: p }); }
-  setGuestPage(p) { this.setState({ guestPage: p }); }
+  setDashPage(p) { this.setState({ dashPage: p, mobileMenuOpen: false }); }
+  setGuestPage(p) { this.setState({ guestPage: p, mobileMenuOpen: false }); }
   setAuthTab(t) { this.setState({ authTab: t }); }
 
   claimStreak() {
@@ -1828,9 +1910,23 @@ class Component extends DCLogic {
     clearInterval(this._writingTimer);
     clearTimeout(this._refCopyTimer);
     if (this._visHandler) document.removeEventListener('visibilitychange', this._visHandler);
+    if (this._resizeHandler) window.removeEventListener('resize', this._resizeHandler);
   }
 
+  toggleMobileMenu() { this.setState(s => ({ mobileMenuOpen: !s.mobileMenuOpen })); }
+  closeMobileMenu() { this.setState({ mobileMenuOpen: false }); }
+
   componentDidMount() {
+    try {
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    } catch (e) {}
+    try {
+      this.setState({ isMobile: window.innerWidth < 860 });
+      this._resizeHandler = () => this.setState({ isMobile: window.innerWidth < 860 });
+      window.addEventListener('resize', this._resizeHandler);
+    } catch (e) {}
     try {
       const savedDark = localStorage.getItem('vaeltis_dark');
       const savedLang = localStorage.getItem('vaeltis_lang');
@@ -2094,31 +2190,39 @@ class Component extends DCLogic {
 
     const navBtnStyle = (active) => ({
       bg: active ? 'linear-gradient(135deg,#F5A623,#C2650A)' : 'transparent',
-      color: active ? '#fff' : '#17202B',
+      color: active ? '#fff' : 'var(--text)',
+      bottomColor: active ? '#C2650A' : 'var(--text-faint)',
     });
 
     const guestPage = this.state.guestPage;
+    const isEn = this.state.language === 'en';
     const guestNav = [
-      { icon: '🏠', label: 'Trang chủ', onClick: () => this.setGuestPage('home'), ...navBtnStyle(guestPage === 'home') },
-      { icon: '📚', label: 'Thư viện đề thi', onClick: () => this.setGuestPage('library'), ...navBtnStyle(guestPage === 'library') },
-      { icon: '💳', label: 'Bảng giá', onClick: () => this.setGuestPage('pricing'), ...navBtnStyle(guestPage === 'pricing') },
+      { icon: '🏠', label: isEn ? 'Home' : 'Trang chủ', onClick: () => this.setGuestPage('home'), ...navBtnStyle(guestPage === 'home') },
+      { icon: '📚', label: isEn ? 'Test Library' : 'Thư viện đề thi', onClick: () => this.setGuestPage('library'), ...navBtnStyle(guestPage === 'library') },
+      { icon: '💳', label: isEn ? 'Pricing' : 'Bảng giá', onClick: () => this.setGuestPage('pricing'), ...navBtnStyle(guestPage === 'pricing') },
     ];
 
     const dashNavItems = [
-      { key: 'home', icon: '🏠', label: 'Trang chủ' },
-      { key: 'speaking', icon: '🎙️', label: 'Luyện Speaking' },
-      { key: 'writing', icon: '📝', label: 'Luyện Writing' },
-      { key: 'library', icon: '📚', label: 'Thư viện đề thi' },
-      { key: 'pomodoro', icon: '🍅', label: 'Phương pháp Pomodoro' },
-      { key: 'referral', icon: '🎁', label: 'Giới thiệu bạn bè' },
-      { key: 'account', icon: '⚙️', label: 'Cá nhân' },
-      { key: 'billing', icon: '💳', label: 'Nâng cấp' },
+      { key: 'home', icon: '🏠', label: isEn ? 'Home' : 'Trang chủ' },
+      { key: 'speaking', icon: '🎙️', label: isEn ? 'Speaking Practice' : 'Luyện Speaking' },
+      { key: 'writing', icon: '📝', label: isEn ? 'Writing Practice' : 'Luyện Writing' },
+      { key: 'library', icon: '📚', label: isEn ? 'Test Library' : 'Thư viện đề thi' },
+      { key: 'pomodoro', icon: '🍅', label: isEn ? 'Pomodoro Method' : 'Phương pháp Pomodoro' },
+      { key: 'referral', icon: '🎁', label: isEn ? 'Refer a Friend' : 'Giới thiệu bạn bè' },
+      { key: 'account', icon: '⚙️', label: isEn ? 'Account' : 'Cá nhân' },
+      { key: 'billing', icon: '💳', label: isEn ? 'Upgrade' : 'Nâng cấp' },
     ];
     const dashNav = dashNavItems.map(it => ({
       icon: it.icon, label: it.label,
       onClick: () => this.setDashPage(it.key),
       ...navBtnStyle(dashPage === it.key),
     }));
+
+    const bottomNavKeys = ['home', 'speaking', 'writing', 'library', 'account'];
+    const bottomNavItems = bottomNavKeys.map(key => {
+      const it = dashNavItems.find(x => x.key === key);
+      return { icon: it.icon, label: it.label, onClick: () => this.setDashPage(key), bottomColor: dashPage === key ? '#C2650A' : 'var(--text-faint)' };
+    });
 
     const featuredTests = [
       { icon: '🎙️', bg: '#FDECD3', title: 'Speaking Part 2 Mock', meta: '15 phút · AI Examiner' },
@@ -2134,7 +2238,7 @@ class Component extends DCLogic {
     ];
 
     const kpis = [
-      { label: 'Số bài thi', value: '15', color: '#17202B' },
+      { label: 'Số bài thi', value: '15', color: 'var(--text)' },
       { label: 'Chuỗi hiện tại', value: '7 ngày', color: '#0C7F68' },
       { label: 'Điểm trung bình', value: '6.8', color: '#C2650A' },
       { label: 'Điểm cao nhất', value: '7.3', color: '#C2650A' },
@@ -2699,6 +2803,7 @@ class Component extends DCLogic {
 
       guestNav,
       dashNav,
+      bottomNavItems,
       featuredTests,
       newsItems: newsItems.map((n, i) => ({ ...n, onClick: () => this.openNewsDetail(i) })),
       newsDetailOpen: this.state.newsDetailOpen !== null,
@@ -2720,11 +2825,39 @@ class Component extends DCLogic {
       sidebarToggleIcon: this.state.sidebarCollapsed ? '›' : '‹',
       darkMode: this.state.darkMode,
       toggleTheme: () => this.toggleTheme(),
+      isMobile: this.state.isMobile,
+      mobileMenuOpen: this.state.mobileMenuOpen,
+      toggleMobileMenu: () => this.toggleMobileMenu(),
+      closeMobileMenu: () => this.closeMobileMenu(),
+      asideDisplay: this.state.isMobile ? 'none' : 'flex',
+      mainPadding: this.state.isMobile ? '18px 14px 84px' : '32px 36px',
+      mainMaxWidth: this.state.isMobile ? '100%' : '1100px',
+      hamburgerDisplay: this.state.isMobile ? 'flex' : 'none',
+      bottomNavDisplay: this.state.isMobile ? 'flex' : 'none',
+      mobileMenuDisplay: (this.state.isMobile && this.state.mobileMenuOpen) ? 'flex' : 'none',
+      quoteDisplay: this.state.isMobile ? 'none' : 'flex',
+      headerGap: this.state.isMobile ? '8px' : '14px',
+      headerPadX: this.state.isMobile ? '12px' : '28px',
+      searchMaxW: this.state.isMobile ? '120px' : '280px',
+      bellAnim: this.state.hasUnreadNotif !== false ? 'bellRing 4s ease-in-out infinite' : 'none',
+      mobileFabBottom: '78px',
+      mobileFabDisplay: (this.state.isMobile && !this.state.chatOpen) ? 'flex' : 'none',
+      homeGridCols: this.state.isMobile ? '1fr' : '1fr 320px',
+      examGridCols: this.state.isMobile ? '1fr' : '260px 1fr 260px',
+      examPadding: this.state.isMobile ? '16px 14px 90px' : '26px 32px',
       themeToggleIcon: this.state.darkMode ? '🌙' : '☀️',
       language: this.state.language,
       isEnglish: this.state.language === 'en',
       setLangVi: () => this.setLanguage('vi'),
       setLangEn: () => this.setLanguage('en'),
+      langViBg: this.state.language === 'vi' ? (this.state.darkMode ? '#EDEFF3' : '#17202B') : 'transparent',
+      langViColor: this.state.language === 'vi' ? (this.state.darkMode ? '#12161D' : '#fff') : 'var(--text-faint)',
+      langEnBg: this.state.language === 'en' ? (this.state.darkMode ? '#EDEFF3' : '#17202B') : 'transparent',
+      langEnColor: this.state.language === 'en' ? (this.state.darkMode ? '#12161D' : '#fff') : 'var(--text-faint)',
+      logoutLabel: this.state.language === 'en' ? 'Log out' : 'Đăng xuất',
+      loginLabel: this.state.language === 'en' ? 'Log in' : 'Đăng nhập',
+      searchPlaceholder: this.state.language === 'en' ? 'Search tests, topics…' : 'Tìm bài thi, chủ đề…',
+      chatWithLabel: this.state.language === 'en' ? 'Chat with V-AELTIS' : 'Chat với V-AELTIS',
       themeVars: this.state.darkMode
         ? '--page-bg:#12161D; --surface:#1B212B; --text:#EDEFF3; --text-muted:#A8B0BE; --text-faint:#7C8494; --border:rgba(255,255,255,0.08); --border-strong:rgba(255,255,255,0.14); --tint:#232A22; --input-bg:#20262F;'
         : '--page-bg:#FFFBF2; --surface:#fff; --text:#17202B; --text-muted:#5B6472; --text-faint:#8A99AD; --border:rgba(23,32,43,0.07); --border-strong:rgba(23,32,43,0.12); --tint:#FFF6E8; --input-bg:#FAFBFC;',

@@ -8,6 +8,13 @@
 <body>
 <x-dc>
 <helmet>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#C2650A">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="V-AELTIS">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="icon" href="./icons/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -28,15 +35,15 @@
   <div style="position:absolute; top:520px; left:-160px; width:380px; height:380px; border-radius:50%; background:radial-gradient(circle,rgba(15,169,139,0.16),transparent 70%); filter:blur(10px); pointer-events:none;"></div>
 
   <!-- ================= HEADER ================= -->
-  <header style="position:relative; z-index:5; display:flex; align-items:center; justify-content:space-between; max-width:1240px; margin:0 auto; padding:22px 32px;">
+  <header style="position:relative; z-index:5; display:flex; align-items:center; justify-content:space-between; max-width:1240px; margin:0 auto; padding:18px {{ sidePad }};">
     <div style="display:flex; align-items:center; gap:12px;">
       <div style="width:40px; height:40px; border-radius:13px; background:conic-gradient(from 200deg,#E0472C,#EE8A3C,#EAB23C,#3EA45A,#2BA199,#2E6FD6,#E0472C); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(23,32,43,0.18);">
-        <div style="width:29px; height:29px; border-radius:9px; background:#17202B; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:16px; color:#fff; font-family:'Plus Jakarta Sans',sans-serif;">V</div>
+        <img src="./logo-icon.jpeg" alt="V" style="width:29px; height:29px; border-radius:9px; object-fit:cover;" />
       </div>
       <span style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:20px; letter-spacing:-0.3px; color:#C2650A;">V-AELTIS</span>
     </div>
 
-    <nav style="display:flex; align-items:center; gap:8px;">
+    <nav style="display:{{ navDisplay }}; align-items:center; gap:8px;">
       <a href="#features" style="text-decoration:none; color:#17202B; font-size:14.5px; font-weight:600; padding:10px 18px; border-radius:999px; background:#fff; border:1px solid rgba(23,32,43,0.08);" style-hover="background:#FFF6E8; border-color:rgba(245,166,35,0.35);">Tính năng</a>
       <a href="#pricing" style="text-decoration:none; color:#17202B; font-size:14.5px; font-weight:600; padding:10px 18px; border-radius:999px; background:#fff; border:1px solid rgba(23,32,43,0.08);" style-hover="background:#FFF6E8; border-color:rgba(245,166,35,0.35);">Bảng giá</a>
       <a href="#faq" style="text-decoration:none; color:#17202B; font-size:14.5px; font-weight:600; padding:10px 18px; border-radius:999px; background:#fff; border:1px solid rgba(23,32,43,0.08);" style-hover="background:#FFF6E8; border-color:rgba(245,166,35,0.35);">Hỏi đáp</a>
@@ -44,32 +51,56 @@
     </nav>
 
     <div style="display:flex; align-items:center; gap:10px;">
-      <div style="display:flex; background:#fff; border:1px solid rgba(23,32,43,0.08); border-radius:999px; padding:3px;">
+      <div style="display:{{ navDisplay }}; background:#fff; border:1px solid rgba(23,32,43,0.08); border-radius:999px; padding:3px;">
         <button onClick="{{ setLangEn }}" style="border:none; cursor:pointer; font-family:inherit; font-size:12.5px; font-weight:700; padding:7px 13px; border-radius:999px; background:{{ langEnBg }}; color:{{ langEnColor }};">EN</button>
         <button onClick="{{ setLangVi }}" style="border:none; cursor:pointer; font-family:inherit; font-size:12.5px; font-weight:700; padding:7px 13px; border-radius:999px; background:{{ langViBg }}; color:{{ langViColor }};">VI</button>
       </div>
-      <button style="width:40px; height:40px; border-radius:999px; border:1px solid rgba(23,32,43,0.08); background:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:16px;">☀️</button>
+      <button style="display:{{ navDisplay }}; width:40px; height:40px; border-radius:999px; border:1px solid rgba(23,32,43,0.08); background:#fff; cursor:pointer; align-items:center; justify-content:center; font-size:16px;">☀️</button>
+      <button onClick="{{ toggleMobileMenu }}" style="display:{{ hamburgerDisplay }}; width:40px; height:40px; border-radius:999px; border:1px solid rgba(23,32,43,0.08); background:#fff; cursor:pointer; align-items:center; justify-content:center; font-size:17px;">☰</button>
     </div>
   </header>
 
+  <!-- MOBILE: full-screen nav menu -->
+  <div style="display:{{ mobileMenuDisplay }}; position:fixed; inset:0; z-index:60; background:#FFFBF2; flex-direction:column; padding:20px;">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:26px;">
+      <span style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:18px; color:#C2650A;">V-AELTIS</span>
+      <button onClick="{{ closeMobileMenu }}" style="width:38px; height:38px; border-radius:11px; border:1px solid rgba(23,32,43,0.08); background:#fff; cursor:pointer; font-size:16px;">✕</button>
+    </div>
+    <nav style="display:flex; flex-direction:column; gap:8px;">
+      <a href="#features" onClick="{{ closeMobileMenu }}" style="text-decoration:none; color:#17202B; font-size:17px; font-weight:700; padding:14px 16px; border-radius:13px; background:#fff; border:1px solid rgba(23,32,43,0.07);">Tính năng</a>
+      <a href="#pricing" onClick="{{ closeMobileMenu }}" style="text-decoration:none; color:#17202B; font-size:17px; font-weight:700; padding:14px 16px; border-radius:13px; background:#fff; border:1px solid rgba(23,32,43,0.07);">Bảng giá</a>
+      <a href="#faq" onClick="{{ closeMobileMenu }}" style="text-decoration:none; color:#17202B; font-size:17px; font-weight:700; padding:14px 16px; border-radius:13px; background:#fff; border:1px solid rgba(23,32,43,0.07);">Hỏi đáp</a>
+      <a href="#contact" onClick="{{ closeMobileMenu }}" style="text-decoration:none; color:#17202B; font-size:17px; font-weight:700; padding:14px 16px; border-radius:13px; background:#fff; border:1px solid rgba(23,32,43,0.07);">Liên hệ</a>
+    </nav>
+    <div style="flex:1;"></div>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <div style="display:flex; background:#fff; border:1px solid rgba(23,32,43,0.08); border-radius:999px; padding:3px;">
+        <button onClick="{{ setLangEn }}" style="border:none; cursor:pointer; font-family:inherit; font-size:12.5px; font-weight:700; padding:8px 14px; border-radius:999px; background:{{ langEnBg }}; color:{{ langEnColor }};">EN</button>
+        <button onClick="{{ setLangVi }}" style="border:none; cursor:pointer; font-family:inherit; font-size:12.5px; font-weight:700; padding:8px 14px; border-radius:999px; background:{{ langViBg }}; color:{{ langViColor }};">VI</button>
+      </div>
+      <a href="./V-AELTIS-Dashboard.html" style="text-decoration:none; border:none; cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:15.5px; color:#fff; background:linear-gradient(135deg,#F5A623,#C2650A); padding:15px 26px; border-radius:14px; display:flex; align-items:center; gap:8px; box-shadow:0 10px 24px rgba(194,101,10,0.28);">Bắt đầu thi thử <span>→</span></a>
+    </div>
+  </div>
+
   <!-- ================= HERO ================= -->
-  <section style="position:relative; z-index:5; max-width:1240px; margin:0 auto; padding:36px 32px 10px; display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center;">
+  <section style="position:relative; z-index:5; max-width:1240px; margin:0 auto; padding:24px {{ sidePad }} 10px; display:grid; grid-template-columns:{{ heroGridCols }}; gap:{{ heroGap }}; align-items:center;">
     <div>
       <div style="display:inline-flex; align-items:center; gap:8px; background:#fff; border:1px solid rgba(15,169,139,0.25); color:#0C7F68; font-size:13px; font-weight:700; padding:7px 14px; border-radius:999px; margin-bottom:20px;">
         <span>✦</span> AI Examiner &middot; Được xây cho người Việt
       </div>
-      <h1 style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:52px; line-height:1.08; letter-spacing:-1.4px; margin:0 0 20px; color:#17202B;">
+      <h1 style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:{{ heroTitleSize }}; line-height:1.1; letter-spacing:-1.2px; margin:0 0 20px; color:#17202B;">
         Chinh phục IELTS<br/>
         <span style="background:linear-gradient(90deg,#F5A623,#0FA98B); -webkit-background-clip:text; background-clip:text; color:transparent;">cùng AI huấn luyện riêng</span>
       </h1>
       <p style="font-size:17.5px; line-height:1.6; color:#5B6472; max-width:480px; margin:0 0 30px;">
         Thi thử thực tế, chấm band điểm tức thì và sửa lỗi chi tiết — thiết kế riêng cho người học Việt Nam.
       </p>
-      <div style="display:flex; align-items:center; gap:14px; margin-bottom:36px;">
+      <div style="display:flex; align-items:center; gap:14px; margin-bottom:36px; flex-wrap:wrap;">
         <a href="./V-AELTIS-Dashboard.html" style="text-decoration:none; border:none; cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:15.5px; color:#fff; background:linear-gradient(135deg,#F5A623,#C2650A); padding:15px 26px; border-radius:14px; display:flex; align-items:center; gap:8px; box-shadow:0 10px 24px rgba(194,101,10,0.28);">Bắt đầu thi thử <span>→</span></a>
+        <a href="./V-AELTIS-Dashboard.html" style="text-decoration:none; border:1px solid rgba(23,32,43,0.12); cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:15.5px; color:#17202B; background:#FFF6E8; padding:15px 24px; border-radius:14px; display:inline-block;">Xem bảng điều khiển</a>
       </div>
 
-      <div style="display:grid; grid-template-columns:repeat(3,auto); gap:34px; background:#fff; border:1px solid rgba(23,32,43,0.07); border-radius:20px; padding:22px 26px; width:fit-content; box-shadow:0 8px 30px rgba(23,32,43,0.05);">
+      <div style="display:grid; grid-template-columns:repeat(3,auto); gap:{{ heroStatGap }}; background:#fff; border:1px solid rgba(23,32,43,0.07); border-radius:20px; padding:22px 26px; width:fit-content; max-width:100%; box-shadow:0 8px 30px rgba(23,32,43,0.05);">
         <sc-for list="{{ heroStats }}" as="s" hint-placeholder-count="3">
           <div>
             <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:24px; color:{{ s.color }}; letter-spacing:-0.5px;">{{ s.value }}</div>
@@ -98,7 +129,10 @@
             </div>
             <div style="color:rgba(255,255,255,0.85); font-size:13.5px; margin-top:8px; max-width:210px;">Phản hồi chi tiết, chấm điểm theo tiêu chí IELTS thật</div>
           </div>
-          <div style="width:200px; height:200px; flex:0 0 auto; border-radius:20px; overflow:hidden; background:rgba(255,255,255,0.14); box-shadow:0 10px 22px rgba(0,0,0,0.18);">
+        <!-- <div style="width:{{ heroMockupSize }}; height:{{ heroMockupSize }}; flex:0 0 auto; border-radius:20px; overflow:hidden; background:rgba(255,255,255,0.14); box-shadow:0 10px 22px rgba(0,0,0,0.18);">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="hero-character" shape="rounded" radius="20" placeholder="3D character" style="width:100%; height:100%; transform:scaleX(-1);" hint-size="200px,200px"></x-import>
+          </div> -->
+           <div style="width:200px; height:200px; flex:0 0 auto; border-radius:20px; overflow:hidden; background:rgba(255,255,255,0.14); box-shadow:0 10px 22px rgba(0,0,0,0.18);">
             <img src="./user-ielts.jpg" alt="User IELTS" style="width:100%; height:100%; object-fit:cover; transform:scaleX(-1);" />
           </div>
         </div>
@@ -125,12 +159,12 @@
   </section>
 
   <!-- ================= FEATURES ================= -->
-  <section id="features" style="position:relative; z-index:5; max-width:1240px; margin:0 auto; padding:100px 32px 20px;">
+  <section id="features" style="position:relative; z-index:5; max-width:1240px; margin:0 auto; padding:{{ sectionPadTop }} {{ sidePad }} 20px;">
     <div style="text-align:center; max-width:620px; margin:0 auto 50px;">
-      <h2 style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:36px; letter-spacing:-0.8px; margin:0 0 12px; color:#17202B;">Đầy đủ công cụ để đạt band mục tiêu</h2>
+      <h2 style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:{{ h2Size }}; letter-spacing:-0.8px; margin:0 0 12px; color:#17202B;">Đầy đủ công cụ để đạt band mục tiêu</h2>
       <p style="font-size:16px; color:#5B6472; margin:0;">Mọi thứ bạn cần để luyện thi IELTS hiệu quả, ở một nơi duy nhất.</p>
     </div>
-    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:20px;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px;">
       <sc-for list="{{ features }}" as="f" hint-placeholder-count="6">
         <div style="background:#fff; border:1px solid rgba(23,32,43,0.07); border-radius:20px; padding:26px; box-shadow:0 6px 20px rgba(23,32,43,0.04);">
           <div style="width:46px; height:46px; border-radius:13px; background:{{ f.bg }}; display:flex; align-items:center; justify-content:center; font-size:21px; margin-bottom:16px;">{{ f.icon }}</div>
@@ -142,12 +176,12 @@
   </section>
 
   <!-- ================= TESTIMONIALS ================= -->
-  <section style="position:relative; z-index:5; max-width:1240px; margin:0 auto; padding:90px 32px 20px;">
+  <section style="position:relative; z-index:5; max-width:1240px; margin:0 auto; padding:{{ sectionPadTop }} {{ sidePad }} 20px;">
     <div style="text-align:center; max-width:600px; margin:0 auto 50px;">
-      <h2 style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:36px; letter-spacing:-0.8px; margin:0 0 12px; color:#17202B;">Học viên nói gì</h2>
+      <h2 style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:{{ h2Size }}; letter-spacing:-0.8px; margin:0 0 12px; color:#17202B;">Học viên nói gì</h2>
       <p style="font-size:16px; color:#5B6472; margin:0;">Những người đã đạt mục tiêu cùng V-AELTIS</p>
     </div>
-    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:20px;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px;">
       <sc-for list="{{ testimonials }}" as="t" hint-placeholder-count="6">
         <div style="background:#fff; border:1px solid rgba(23,32,43,0.07); border-radius:20px; padding:24px;">
           <div style="color:#F5A623; font-size:14px; letter-spacing:2px; margin-bottom:12px;">★★★★★</div>
@@ -165,12 +199,12 @@
   </section>
 
   <!-- ================= PRICING ================= -->
-  <section id="pricing" style="position:relative; z-index:5; max-width:1120px; margin:0 auto; padding:90px 32px 20px;">
+  <section id="pricing" style="position:relative; z-index:5; max-width:1120px; margin:0 auto; padding:{{ sectionPadTop }} {{ sidePad }} 20px;">
     <div style="text-align:center; max-width:600px; margin:0 auto 50px;">
-      <h2 style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:36px; letter-spacing:-0.8px; margin:0 0 12px; color:#17202B;">Bảng giá đơn giản, minh bạch</h2>
+      <h2 style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:{{ h2Size }}; letter-spacing:-0.8px; margin:0 0 12px; color:#17202B;">Bảng giá đơn giản, minh bạch</h2>
       <p style="font-size:16px; color:#5B6472; margin:0;">Chọn gói phù hợp với mục tiêu luyện thi của bạn</p>
     </div>
-    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:20px; align-items:start;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; align-items:start;">
       <sc-for list="{{ plans }}" as="p" hint-placeholder-count="3">
         <div style="background:#fff; border:{{ p.border }}; border-radius:22px; padding:28px; position:relative;">
           <sc-if value="{{ p.popular }}" hint-placeholder-val="{{ false }}">
@@ -197,16 +231,16 @@
   </section>
 
   <!-- ================= MID CTA BANNER ================= -->
-  <section style="position:relative; z-index:5; max-width:1120px; margin:70px auto 0; padding:0 32px;">
-    <div style="border-radius:26px; background:linear-gradient(120deg,#FDECD3,#DCF3EC); padding:46px 40px; text-align:center;">
-      <h3 style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:28px; letter-spacing:-0.6px; color:#17202B; margin:0 0 10px;">Sẵn sàng nâng band điểm của bạn?</h3>
+  <section style="position:relative; z-index:5; max-width:1120px; margin:70px auto 0; padding:0 {{ sidePad }};">
+    <div style="border-radius:26px; background:linear-gradient(120deg,#FDECD3,#DCF3EC); padding:{{ ctaPad }}; text-align:center;">
+      <h3 style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:{{ ctaTitleSize }}; letter-spacing:-0.6px; color:#17202B; margin:0 0 10px;">Sẵn sàng nâng band điểm của bạn?</h3>
       <p style="font-size:15px; color:#5B6472; margin:0 0 24px;">Tham gia cùng <strong style="color:#0C7F68;">3.200+</strong> học viên đang luyện thi mỗi ngày trên V-AELTIS.</p>
       <a href="./V-AELTIS-Dashboard.html" style="text-decoration:none; border:none; cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:15.5px; color:#fff; background:linear-gradient(135deg,#F5A623,#C2650A); padding:15px 30px; border-radius:14px; box-shadow:0 10px 24px rgba(194,101,10,0.25); display:inline-block;">Bắt đầu học miễn phí →</a>
     </div>
   </section>
 
   <!-- ================= FAQ ================= -->
-  <section id="faq" style="position:relative; z-index:5; max-width:900px; margin:0 auto; padding:90px 32px 20px;">
+  <section id="faq" style="position:relative; z-index:5; max-width:900px; margin:0 auto; padding:{{ sectionPadTop }} {{ sidePad }} 20px;">
     <div style="text-align:center; max-width:600px; margin:0 auto 44px;">
       <h2 style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:36px; letter-spacing:-0.8px; margin:0 0 12px; color:#17202B;">Câu hỏi thường gặp</h2>
       <p style="font-size:16px; color:#5B6472; margin:0;">Giải đáp nhanh về cách V-AELTIS hoạt động</p>
@@ -228,7 +262,7 @@
 
   <!-- ================= FOOTER ================= -->
   <footer id="contact" style="position:relative; z-index:5; margin-top:100px; border-top:1px solid rgba(23,32,43,0.08); background:rgba(255,255,255,0.5);">
-    <div style="max-width:1240px; margin:0 auto; padding:50px 32px 30px; display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:30px;">
+    <div style="max-width:1240px; margin:0 auto; padding:50px {{ sidePad }} 30px; display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:30px;">
       <div>
         <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:19px; color:#C2650A; margin-bottom:10px;">V-AELTIS</div>
         <div style="font-size:13.5px; color:#5B6472; line-height:1.6; max-width:230px;">Luyện thi IELTS bằng AI, được xây dựng riêng cho người học Việt Nam.</div>
@@ -252,7 +286,7 @@
   </footer>
 
   <!-- ============ FLOATING SUPPORT CHAT ============ -->
-  <div style="position:fixed; right:22px; bottom:22px; z-index:50; display:flex; flex-direction:column; align-items:center; gap:8px; background:#fff; border-radius:16px; padding:10px 12px; box-shadow:0 10px 26px rgba(23,32,43,0.16);">
+  <div style="position:fixed; right:{{ chatRight }}; bottom:{{ chatBottom }}; z-index:50; display:flex; flex-direction:column; align-items:center; gap:8px; background:#fff; border-radius:16px; padding:10px 12px; box-shadow:0 10px 26px rgba(23,32,43,0.16);">
     <div style="display:flex; align-items:center; gap:8px;">
       <a href="#" title="Zalo" style="width:42px; height:42px; border-radius:50%; background:#0068FF; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 14px rgba(0,104,255,0.35); animation:chatWiggle 2.6s ease-in-out infinite; text-decoration:none;">
         <span style="color:#fff; font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:12px; letter-spacing:-0.3px;">Zalo</span>
@@ -271,8 +305,25 @@
 class Component extends DCLogic {
   state = {
     lang: 'vi',
-    faqOpen: 0
+    faqOpen: 0,
+    isMobile: false,
+    mobileMenuOpen: false,
   };
+
+  componentDidMount() {
+    try {
+      this.setState({ isMobile: window.innerWidth < 860 });
+      this._resizeHandler = () => this.setState({ isMobile: window.innerWidth < 860 });
+      window.addEventListener('resize', this._resizeHandler);
+    } catch (e) {}
+  }
+
+  componentWillUnmount() {
+    if (this._resizeHandler) window.removeEventListener('resize', this._resizeHandler);
+  }
+
+  toggleMobileMenu() { this.setState(s => ({ mobileMenuOpen: !s.mobileMenuOpen })); }
+  closeMobileMenu() { this.setState({ mobileMenuOpen: false }); }
 
   toggleFaq(i) {
     this.setState(s => ({ faqOpen: s.faqOpen === i ? -1 : i }));
@@ -280,6 +331,7 @@ class Component extends DCLogic {
 
   renderVals() {
     const lang = this.state.lang;
+    const isMobile = this.state.isMobile;
 
     const features = [
       { icon: '🎙️', bg: '#FDECD3', title: 'AI Speaking Simulator', desc: 'Giám khảo AI phản hồi tự nhiên theo câu trả lời của bạn.' },
@@ -345,6 +397,26 @@ class Component extends DCLogic {
       langViColor: lang === 'vi' ? '#fff' : '#8A99AD',
       setLangEn: () => this.setState({ lang: 'en' }),
       setLangVi: () => this.setState({ lang: 'vi' }),
+
+      isMobile,
+      mobileMenuOpen: this.state.mobileMenuOpen,
+      toggleMobileMenu: () => this.toggleMobileMenu(),
+      closeMobileMenu: () => this.closeMobileMenu(),
+      navDisplay: isMobile ? 'none' : 'flex',
+      hamburgerDisplay: isMobile ? 'flex' : 'none',
+      mobileMenuDisplay: (isMobile && this.state.mobileMenuOpen) ? 'flex' : 'none',
+      sidePad: isMobile ? '18px' : '32px',
+      sectionPadTop: isMobile ? '56px' : '90px',
+      h2Size: isMobile ? '28px' : '36px',
+      heroGridCols: isMobile ? '1fr' : '1.05fr 0.95fr',
+      heroGap: isMobile ? '40px' : '56px',
+      heroTitleSize: isMobile ? '36px' : '52px',
+      heroStatGap: isMobile ? '16px' : '34px',
+      heroMockupSize: isMobile ? '140px' : '200px',
+      ctaPad: isMobile ? '32px 22px' : '46px 40px',
+      ctaTitleSize: isMobile ? '22px' : '28px',
+      chatRight: isMobile ? '14px' : '22px',
+      chatBottom: isMobile ? '14px' : '22px',
 
       heroStats: [
         { value: '3.200+', label: 'Học viên', color: '#0C7F68' },
