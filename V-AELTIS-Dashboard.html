@@ -48,8 +48,8 @@
   <sc-if value="{{ showLoginScreen }}" hint-placeholder-val="{{ false }}">
   <div style="min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:40px 20px; background:linear-gradient(160deg,var(--page-bg) 0%,var(--tint) 40%,#F2FAF6 100%);">
     <div style="display:flex; align-items:center; gap:10px; align-self:flex-start; margin-left:calc(50% - 227px);">
-      <div style="width:36px; height:36px; border-radius:11px; background:linear-gradient(135deg,#F5A623,#C2650A); display:flex; align-items:center; justify-content:center;">
-        <img src="./logo-icon.jpeg" alt="V" style="width:26px; height:26px; border-radius:8px; object-fit:cover;" />
+      <div style="width:40px; height:40px; border-radius:13px; background:conic-gradient(from 200deg,#E0472C,#EE8A3C,#EAB23C,#3EA45A,#2BA199,#2E6FD6,#E0472C); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(23,32,43,0.18);">
+        <img src="./logo-icon.jpeg" alt="V" style="width:29px; height:29px; border-radius:9px; object-fit:cover;" />
       </div>
       <span style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:17px; color:#C2650A;">V-AELTIS</span>
     </div>
@@ -92,7 +92,7 @@
             <div style="flex:1; height:1px; background:var(--border-strong);"></div>
           </div>
           <button onClick="{{ doLogin }}" style="border:1px solid var(--border-strong); cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-weight:600; font-size:14px; color:var(--text); background:var(--surface); padding:12px; border-radius:12px; display:flex; align-items:center; justify-content:center; gap:10px;">
-            <span style="width:18px; height:18px; border-radius:50%; background:conic-gradient(from 0deg,#EA4335,#FBBC05,#34A853,#4285F4,#EA4335); display:inline-block;"></span>Tiếp tục với Google
+            <svg width="18" height="18" viewBox="0 0 48 48" style="flex:0 0 auto;"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/></svg>Tiếp tục với Google
           </button>
         </div>
       </div>
@@ -110,8 +110,8 @@
   <div style="display:flex; min-height:100vh;">
     <aside style="width:230px; flex:0 0 auto; background:var(--surface); border-right:1px solid var(--border); display:{{ asideDisplay }}; flex-direction:column; padding:20px 16px; position:sticky; top:0; height:100vh;">
       <div style="display:flex; align-items:center; gap:10px; padding:6px 6px 22px;">
-        <div style="width:34px; height:34px; border-radius:10px; background:linear-gradient(135deg,#F5A623,#C2650A); display:flex; align-items:center; justify-content:center;">
-          <img src="./logo-icon.jpeg" alt="V" style="width:25px; height:25px; border-radius:7px; object-fit:cover;" />
+        <div style="width:40px; height:40px; border-radius:13px; background:conic-gradient(from 200deg,#E0472C,#EE8A3C,#EAB23C,#3EA45A,#2BA199,#2E6FD6,#E0472C); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(23,32,43,0.18);">
+          <img src="./logo-icon.jpeg" alt="V" style="width:29px; height:29px; border-radius:9px; object-fit:cover;" />
         </div>
         <span style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:16px; color:#C2650A;">V-AELTIS</span>
       </div>
@@ -155,8 +155,8 @@
       <div style="display:{{ mobileMenuDisplay }}; position:fixed; inset:0; z-index:60; background:var(--page-bg); flex-direction:column; padding:20px;">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:24px;">
           <div style="display:flex; align-items:center; gap:10px;">
-            <div style="width:32px; height:32px; border-radius:9px; background:linear-gradient(135deg,#F5A623,#C2650A); display:flex; align-items:center; justify-content:center;">
-              <img src="./logo-icon.jpeg" alt="V" style="width:23px; height:23px; border-radius:6px; object-fit:cover;" />
+            <div style="width:40px; height:40px; border-radius:13px; background:conic-gradient(from 200deg,#E0472C,#EE8A3C,#EAB23C,#3EA45A,#2BA199,#2E6FD6,#E0472C); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(23,32,43,0.18);">
+              <img src="./logo-icon.jpeg" alt="V" style="width:29px; height:29px; border-radius:9px; object-fit:cover;" />
             </div>
             <span style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:16px; color:#C2650A;">V-AELTIS</span>
           </div>
@@ -188,13 +188,13 @@
 
       <main style="padding:{{ mainPadding }}; max-width:{{ mainMaxWidth }};">
         <sc-if value="{{ isGuestHome }}" hint-placeholder-val="{{ true }}">
-        <div style="border-radius:24px; background:linear-gradient(120deg,#FDECD3,#DCF3EC); padding:36px 40px; margin-bottom:34px; display:flex; align-items:center; justify-content:space-between; gap:24px;">
-          <div style="flex:1 1 auto; min-width:0;">
-            <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:27px; letter-spacing:-0.6px; color:#17202B; margin-bottom:10px;">Sẵn sàng chinh phục IELTS?</div>
-            <div style="font-size:15px; color:#5B6472; max-width:480px; margin-bottom:22px;">Thi thử Speaking &amp; Writing với AI Examiner, nhận band điểm và sửa lỗi ngay lập tức.</div>
+        <div style="border-radius:24px; background:#FCFCFC; border:1px solid rgba(23,32,43,0.07); padding:{{ heroCardPadding }}; margin-bottom:34px; display:flex; flex-direction:{{ heroCardDirection }}; align-items:{{ heroCardAlign }}; justify-content:space-between; gap:{{ heroCardGap }};">
+          <div style="flex:1 1 auto; min-width:0; text-align:{{ heroCardTextAlign }};">
+            <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:{{ heroTitleSize }}; letter-spacing:-0.6px; color:#17202B; margin-bottom:10px;">Sẵn sàng chinh phục IELTS?</div>
+            <div style="font-size:15px; color:#5B6472; max-width:{{ heroDescMaxW }}; margin:{{ heroDescMargin }};">Thi thử Speaking &amp; Writing với AI Examiner, nhận band điểm và sửa lỗi ngay lập tức.</div>
             <button onClick="{{ goLogin }}" style="border:none; cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:14.5px; color:#fff; background:linear-gradient(135deg,#F5A623,#C2650A); padding:13px 24px; border-radius:13px; box-shadow:0 10px 22px rgba(194,101,10,0.25);">Bắt đầu thi thử →</button>
           </div>
-          <img src="./mascot.png" alt="V-AELTIS mascot" style="flex:0 0 auto; width:210px; height:auto; object-fit:contain; filter:drop-shadow(0 14px 24px rgba(0,0,0,0.14)); animation:catFloat 3.2s ease-in-out infinite;" />
+          <img src="./mascot.png" alt="V-AELTIS mascot" style="flex:0 0 auto; width:{{ heroImgWidth }}; height:auto; object-fit:contain; order:{{ heroImgOrder }}; animation:catFloat 3.2s ease-in-out infinite;" />
         </div>
 
         <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:18px; margin-bottom:16px;">Đề thi nổi bật</div>
@@ -772,8 +772,8 @@
     <aside style="width:{{ sidebarWidth }}; flex:0 0 auto; background:var(--surface); border-right:1px solid var(--border); display:{{ asideDisplay }}; flex-direction:column; padding:20px 16px; position:sticky; top:0; height:100vh; transition:width 0.18s ease;">
       <button onClick="{{ toggleSidebar }}" title="Thu gọn / mở rộng" style="position:absolute; top:26px; right:-13px; z-index:6; border:1px solid var(--border-strong); background:var(--surface); cursor:pointer; width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; color:var(--text-muted); box-shadow:0 2px 8px rgba(23,32,43,0.12); transition:background 0.15s ease, color 0.15s ease;" style-hover="background:var(--tint); color:#C2650A;">{{ sidebarToggleIcon }}</button>
       <div style="display:flex; align-items:center; gap:10px; padding:6px 6px 22px; justify-content:{{ sidebarLogoJustify }};">
-        <div style="width:34px; height:34px; flex:0 0 auto; border-radius:10px; background:linear-gradient(135deg,#F5A623,#C2650A); display:flex; align-items:center; justify-content:center;">
-          <img src="./logo-icon.jpeg" alt="V" style="width:25px; height:25px; border-radius:7px; object-fit:cover;" />
+        <div style="width:40px; height:40px; border-radius:13px; background:conic-gradient(from 200deg,#E0472C,#EE8A3C,#EAB23C,#3EA45A,#2BA199,#2E6FD6,#E0472C); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(23,32,43,0.18);">
+          <img src="./logo-icon.jpeg" alt="V" style="width:29px; height:29px; border-radius:9px; object-fit:cover;" />
         </div>
         <sc-if value="{{ sidebarExpanded }}" hint-placeholder-val="{{ true }}">
           <span style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:16px; color:#C2650A; white-space:nowrap;">V-AELTIS</span>
@@ -4953,6 +4953,16 @@ class Component extends DCLogic {
       bellAnim: this.state.hasUnreadNotif !== false ? 'bellRing 4s ease-in-out infinite' : 'none',
       mobileFabBottom: '78px',
       mobileFabDisplay: (this.state.isMobile && !this.state.chatOpen) ? 'flex' : 'none',
+      heroCardPadding: this.state.isMobile ? '22px 20px' : '36px 40px',
+      heroCardDirection: this.state.isMobile ? 'column' : 'row',
+      heroCardAlign: this.state.isMobile ? 'center' : 'center',
+      heroCardTextAlign: this.state.isMobile ? 'center' : 'left',
+      heroCardGap: this.state.isMobile ? '14px' : '24px',
+      heroTitleSize: this.state.isMobile ? '20px' : '27px',
+      heroDescMaxW: this.state.isMobile ? '100%' : '480px',
+      heroDescMargin: this.state.isMobile ? '0 auto 18px' : '0 0 22px',
+      heroImgWidth: this.state.isMobile ? '128px' : '210px',
+      heroImgOrder: this.state.isMobile ? '-1' : '0',
       homeGridCols: this.state.isMobile ? '1fr' : '1fr 320px',
       examGridCols: this.state.isMobile ? '1fr' : '260px 1fr 260px',
       examPadding: this.state.isMobile ? '16px 14px 90px' : '26px 32px',
