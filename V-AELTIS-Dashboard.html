@@ -47,7 +47,7 @@
   <!-- ============================================================ -->
   <sc-if value="{{ showLoginScreen }}" hint-placeholder-val="{{ false }}">
   <div style="min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:40px 20px; background:linear-gradient(160deg,var(--page-bg) 0%,var(--tint) 40%,#F2FAF6 100%);">
-    <div style="display:flex; align-items:center; gap:10px; align-self:flex-start; margin-left:calc(50% - 227px);">
+    <div style="display:flex; align-items:center; gap:10px; align-self:{{ loginLogoAlign }}; margin-left:{{ loginLogoMarginLeft }};">
       <div style="width:40px; height:40px; border-radius:13px; background:conic-gradient(from 200deg,#E0472C,#EE8A3C,#EAB23C,#3EA45A,#2BA199,#2E6FD6,#E0472C); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(23,32,43,0.18);">
         <img src="./logo-icon.jpeg" alt="V" style="width:29px; height:29px; border-radius:9px; object-fit:cover;" />
       </div>
@@ -4953,6 +4953,8 @@ class Component extends DCLogic {
       bellAnim: this.state.hasUnreadNotif !== false ? 'bellRing 4s ease-in-out infinite' : 'none',
       mobileFabBottom: '78px',
       mobileFabDisplay: (this.state.isMobile && !this.state.chatOpen) ? 'flex' : 'none',
+      loginLogoAlign: this.state.isMobile ? 'center' : 'flex-start',
+      loginLogoMarginLeft: this.state.isMobile ? '0' : 'calc(50% - 227px)',
       heroCardPadding: this.state.isMobile ? '22px 20px' : '36px 40px',
       heroCardDirection: this.state.isMobile ? 'column' : 'row',
       heroCardAlign: this.state.isMobile ? 'center' : 'center',
